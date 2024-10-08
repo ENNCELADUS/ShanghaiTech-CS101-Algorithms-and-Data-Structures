@@ -42,7 +42,11 @@ and she doesn't know the word \ttt{capacity}, then she wants the list be modifie
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         % Replace the `\vspace*{5cm}' with your answer.
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-        \vspace*{5cm}
+        \begin{cpp}
+            p->next = to_move->next;
+            to_move->next = head;
+            return to_move;
+        \end{cpp}
     \end{solution}
 
     \part[4] Now Alice wants to reverse the entire list using the \ttt{move\_to\_first} function. Please help her complete the reversion function \ttt{reverse\_list(Node *head)} where \ttt{head} is the head pointer of the vocabulary list to be reversed. The function returns the \textbf{new} head pointer after this process. She can guarantee that the list is non-empty.
@@ -63,7 +67,12 @@ and she doesn't know the word \ttt{capacity}, then she wants the list be modifie
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         % Replace the `\vspace*{5cm}' with your answer.
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-        \vspace*{5cm}
+        \begin{enumerate}
+            \item \ttt{p->next != nullptr}
+            \item \ttt{head}
+            \item \ttt{head}
+            \item \ttt{p}
+        \end{enumerate}
     \end{solution}
     
 

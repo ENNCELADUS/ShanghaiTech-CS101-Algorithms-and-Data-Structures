@@ -9,7 +9,15 @@ For each pair of functions $f(n)$ and $g(n)$, give your answers whether $f(n) = 
 \begin{parts}
     \part[3] $f(n) = {1.01}^n$ and $g(n) = n^{10}$
     \begin{solution}
-        \vspace*{16cm}
+        $f(n) = \omega(g(n))$
+        \begin{align*}
+            \lim_{n\to\infty} \frac{f(n)}{g(n)} &= \lim_{n\to\infty} \frac{{1.01}^n}{n^{10}}\\
+            &= \lim_{n\to\infty} \frac{{\ln(1.01)}{1.01}^n}{10n^{9}}\\
+            &= \lim_{n\to\infty} \frac{{\ln(1.01)^2}{1.01}^n}{90n^{8}}\\
+            &= \dots\\
+            &= \lim_{n\to\infty} \frac{{1.01}^n}{c}\\
+            &= \infty\\
+        \end{align*}
     \end{solution}
 
     \newpage

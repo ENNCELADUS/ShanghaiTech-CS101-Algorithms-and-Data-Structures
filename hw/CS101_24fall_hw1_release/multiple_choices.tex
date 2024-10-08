@@ -21,7 +21,7 @@ Write your answers in the following table.
         \hline
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         % YOUR ANSWER HERE.
-         &  &  &  \\
+        \textcolor{blue}{ADE} & \textcolor{blue}{D} & \textcolor{blue}{AD} & \textcolor{blue}{ACD} \\
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \hline
     \end{tabular}
@@ -32,11 +32,11 @@ Write your answers in the following table.
     \part[3] Which of the following statements about arrays and linked lists are true?
 
     \begin{choices}
-        \choice A doubly linked list consumes more memory than a (singly) linked list of the same length.
+        \CorrectChoice A doubly linked list consumes more memory than a (singly) linked list of the same length.
         \choice Inserting an element into the middle of an array takes constant time.
         \choice Reversing a singly linked list takes constant time.
-        \choice Given a pointer to some node in a doubly linked list, we are able to gain access to every node of it.
-        \choice If we implement a queue using the circular array, the minimal memory we need is related to the maximal possible numbers of elements in the queue. 
+        \CorrectChoice Given a pointer to some node in a doubly linked list, we are able to gain access to every node of it.
+        \CorrectChoice If we implement a queue using the circular array, the minimal memory we need is related to the maximal possible numbers of elements in the queue. 
     \end{choices}
 
     \part[3] Suppose we use a circular array with an index range from $0$ to $N - 1$ to implement a queue, and currently Front is pointing at index $m$. We will know that if this queue is full with $N$ elements, the last element in it should be stored at index = \rule[-3pt]{1cm}{0.05em}. (Options below are mapped to \textbf{Integers Modulo N}: $\mathbb{Z}_N = \{0, 1, 2, ..., N-1\}$)
@@ -44,15 +44,15 @@ Write your answers in the following table.
 		\choice $0$
 		\choice $m$
 		\choice $N-1$
-		\choice $m-1$
+		\CorrectChoice $m-1$
     \end{choices}
 
     \part[3] Which of the following statements is(are) correct?
     \begin{choices}
-        \choice \( n! = o(n^n) \).
+        \CorrectChoice \( n! = o(n^n) \).
         \choice \(n^n = O(n!)\)
         \choice \( (\log n)^2 = \omega(\sqrt{n}) \).
-        \choice \( n+\log n = \Omega(n+\log \log n) \).
+        \CorrectChoice \( n+\log n = \Omega(n+\log \log n) \).
         \choice \( n^{\log(n^2)} = O(n^2\log(n^2)) \).
     \end{choices}
 
@@ -61,10 +61,10 @@ Write your answers in the following table.
     \[g(n)= n\lfloor\log{n}\rfloor\]
     time, where \(n\) is the input size. Which of the following statements is true?
     \begin{choices}
-        \choice \( f(n) = o\left(n^2\right) \).
+        \CorrectChoice \( f(n) = o\left(n^2\right) \).
         \choice \( f(n) = \Omega\left(n\right) \).
-        \choice \( f(n)+g(n) = \Theta\left(n^{1.5}\right) \).
-        \choice \( f(n)+g(n) = \omega\left(n\log{(1.5n)}\right) \).
+        \CorrectChoice \( f(n)+g(n) = \Theta\left(n^{1.5}\right) \).
+        \CorrectChoice \( f(n)+g(n) = \omega\left(n\log{(1.5n)}\right) \).
     \end{choices}
     Here is the definition of Landau Symbols without using the limit, which may be helpful for you to strictly prove whether each choice is correct:
     \begin{align*}
