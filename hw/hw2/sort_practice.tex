@@ -1,0 +1,65 @@
+\titledquestion{Sorting practice}
+\begin{parts}
+    \part[2] Run Insertion Sort for array $\{1,4,8,3,5,2,7,6\}$. Write down the array \textbf{after each} outer iteration.
+
+    \begin{cpp}
+        for(int k = 1; k < n; k++){
+            for(int j = k; j > 0; j--){
+                if( array[j- 1] > array[j] )
+                    swap(array[j- 1], array[j]);
+                else
+                    break;
+                }
+            print(array);
+        }
+    \end{cpp}   
+
+    \begin{solution}[1in]
+        $$1,4,8,3,5,2,7,6$$
+        $$1,4,8,3,5,2,7,6$$
+        $$1,3,4,8,5,2,7,6$$
+        $$1,3,4,5,8,2,7,6$$
+        $$1,2,3,4,5,8,7,6$$
+        $$1,2,3,4,5,7,8,6$$
+        $$1,2,3,4,5,6,7,8$$
+    \end{solution}
+
+    \part[2] Run flagged bubble Sort for the array in (a). Write down the array \textbf{after each} outer iteration.
+
+    \begin{cpp}
+        for(int i = n-1; i > 0; i--){
+            int max_t = array[0];
+            bool sorted = true;
+            for(int j = 1; j <= i; j++){
+                if(array[j] < max_t){
+                    array[j-1] = array[j];
+                    sorted = false;
+                }
+                else{
+                    array[j-1] = max_t;
+                    max_t = array[j];
+                }
+            }
+            array[i] = max_t;
+            print(array);
+            if (sorted)
+                break;
+        }
+    \end{cpp}   
+
+    \begin{solution}[2in]
+        $$1,4,3,5,2,7,6,8$$
+        $$1,3,4,2,5,6,7,8$$
+        $$1,3,2,4,5,6,7,8$$
+        $$1,2,3,4,5,6,7,8$$
+        $$1,2,3,4,5,6,7,8$$
+    \end{solution}
+
+    \part[2] Run Merge Sort for this array. Write down the array \textbf{after} each merge and underline the sub-array being merged.
+
+    \begin{solution}[2in]
+        $$\underline{1,4},\underline{3,8},\underline{2,5},\underline{7,6}$$
+        $$\underline{1,3,4,8},\underline{2,5,6,7}$$
+        $$\underline{1,2,3,4,5,6,7,8}$$
+    \end{solution}
+\end{parts}

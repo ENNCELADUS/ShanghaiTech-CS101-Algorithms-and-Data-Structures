@@ -1,0 +1,99 @@
+\titledquestion{Counting Jewelry Pairs}
+
+Astra opens up a jewelry store to sold the jewelry. Each jewelry has a distinct positive "beauty value" $a_i$, where $i$ means it's the $i$-th jewelry Astra got. You are asked to help Astra to solve the problems for her customs.
+
+\begin{parts}
+\part{} 
+
+Breach wants to buy a pair of jewelry, where jewelry found earlier should be more beautiful i.e. have a bigger beauty value. In other words, the pair contains $2$ jewelry $i$ and $j$, where $i<j,a_j<a_i$. \\
+Astra needs to count the number of jewelry pairs satisfying Breach's requirement.
+
+\begin{subparts}
+    \subpart[1] Recall what is told in class. This problem is equivalent to \\
+    \begin{oneparcheckboxes}
+        \choice Quick Sort
+        \choice Merge Sort
+        \CorrectChoice Counting Inversions
+        \choice Binary Search
+    \end{oneparcheckboxes}
+    \subpart[2] Briefly write how to solve this problem using divide and conquer.
+\begin{solution}
+
+\begin{enumerate}
+    \item Split the array of jewelry beauty values into two halves recursively until each subarray contains only one element.
+    \item Merge the two sorted halves. Count inversions across the halves during the merge by comparing elements from the left and right subarrays. If an element in the left subarray is greater than an element in the right subarray, it indicates an inversion that should be counted.
+    \item Sum up the inversions counted from each merge step and from the recursive calls to obtain the total number of inversions.
+\end{enumerate}
+
+\end{solution}
+\end{subparts}
+\newpage
+\noindent \textbf{In the two questions below, you are allowed to describe your algorithm by modifying parts of the algorithm in $(a).ii$. 
+} 
+\part{}
+
+Chamber wants to buy a pair of jewelry too. His requirement is precise: He wants that the earlier found jewelry is "quadratic more beautiful" than the other one. In other words, for two jewelry $i$ and $j(i<j)$, Chamber wants $a_i>\alpha a_j^2+\beta a_j + \gamma$, where $a_i,a_j$ is the "beauty value" of $i/j$-th jewelry and $\alpha,\beta>0$.\\
+Astra needs to count the number of jewelry pairs satisfying Chambers's requirement.
+
+You should :
+\begin{subparts}
+  \subpart[4]Describe your algorithm, either by modifying or rewriting one.
+    \begin{solution}
+        \begin{enumerate}
+            \item Create an empty Binary Search Tree (BST) $S$.
+            \item Iterate the jewelry beauty value array from $j=1$ to $n$.
+            \begin{enumerate}
+                \item For each $j$, compute the quadratic value $q_j = \alpha a_j^2 + \beta a_j + \gamma$.
+                \item Use the BST $S$ to find the number of elements $a_i$ in $S$ s.t. $a_i >q_j$ with $i < j$
+                \item Add $a_j$ to $S$.
+                \item Return the count of $a_i$ s.t. $a_i > q_j$ with $i < j$ we found in step 2.b.
+            \end{enumerate}
+            \item Return the sum of the counts obtained from each iteration.
+        \end{enumerate}
+    \end{solution}
+    \subpart[2] Justify why your algorithm is correct and analyze the time complexity. 
+    \begin{solution}
+        For each iteration $j$, since the BST $S$ contains all $a_i$ for $i < j$, we can find the number of elements $a_i$ in $S$ s.t. $a_i > q_j$ with $i < j$. \\
+        By iteration from $j=1$ to $n$, we consider all $i < j$, which cover all possible pairs of jewelry. And each valid pair of $(i,j)$ is considered exactly once. \\
+
+        Time complexity:\\
+        In each iteration, computing $q_j$ takes $O(1)$ time, and finding the number of elements $a_i$ in the BST $S$ s.t. $a_i > q_j$ with $i < j$ takes $O(\log n)$ time, while inserting $a_j$ into $S$ also takes $O(\log n)$ time. \\
+        For the total iterations from $j=1$ to $n$, the time complexity is $n \cdot (O(1) + O(\log n) + O(\log n)) = O(n \log n)$.
+    \end{solution}
+\end{subparts}
+
+\newpage
+\part{} Cypher also wants to buy a pair of jewelry, too. Cypher wants to find the relation of "beauty value" between different jewelry. He wants that the difference of when the jewelry was found and the difference of beauty value are closed. In other words, for two jewelry $i$ and $j(i<j)$, Cypher wants $a_i- a_j>\alpha|i-j|$, where $a_i,a_j$ is the "beauty value" of $i/j$-th jewelry and $\alpha>0$.\\
+Astra needs to count the number of jewelry pairs satisfying Cypher's requirement.
+
+You should :
+\begin{subparts}
+  \subpart[4]Describe your algorithm, either by modifying or rewriting one.
+    \begin{solution}
+        Since $i<j$, we can change the inequality into $a_i - a_j > \alpha(j-i)$, which is equal to $a_i + \alpha i > a_j + \alpha j$. \\
+        Define a new array $b_i = a_i + \alpha i$. We need to count the number of pairs $(i,j)$ s.t. $b_i > b_j$ with $i < j$. \\
+        \begin{enumerate}
+            \item Create the new array $B$ by computing each $b_i = a_i + \alpha i$ for $i=1$ to $n$.
+            \item Count the number of inversions in the array $B$ by the method in $(a).ii$. Specifically, 
+            \begin{enumerate}
+                \item Divide the array $B$ into two halves.
+                \item Recursively count inversions in each half.
+                \item Merge the two halves, counting inversions between the two different halves, specifically, when an element from the right half is placed before an element from the left half, it counts an inversion.
+                \item Return the total number of inversions after sorting.
+            \end{enumerate}
+        \end{enumerate}
+    \end{solution}
+    \subpart[2] Justify why your algorithm is correct and analyze the time complexity. 
+    \begin{solution} 
+        \\
+        Correctness: \\
+        Since the inequality can be correctly transformed into the new one, the problem is transformed into counting the inversions in the new array $B$.\\
+        By using merge sort, we accurately counts the inversions during the merge steps with all pairs $b_i$ and $b_j$ counted exactly once.\\
+        \\
+        Time Complexity:\\
+        Computing all $b_i$ for $i=1$ to $n$ takes $O(n)$ time.\\
+        Counting inversions through merge sort takes $O(n \log n)$ time.\\
+        Totally, $O(n) + O(n \log n) = O(n \log n)$ time complexity.
+    \end{solution}
+\end{subparts}
+\end{parts}

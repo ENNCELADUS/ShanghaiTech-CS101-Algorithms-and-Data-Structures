@@ -1,0 +1,82 @@
+\titledquestion{Array Storage}
+Unlike arbitrary n-ary trees, binary trees can be easily stored within an array.
+
+\begin{parts}
+    \part[6] Complete the code below:
+    \begin{verbatim}
+    struct BinaryTree {
+        int data[SIZE]{};
+        
+        // Return the index of the root node
+        size_t head() {
+            return 1;
+        }
+        
+        // Return the index of the left child
+        size_t left_child_idx(size_t idx) {
+            return ________________;   
+            // Fill in the formula for the left child index
+        }
+
+        // Return the index of the right child
+        size_t right_child_idx(size_t idx) {
+            return ________________;   
+            // Fill in the formula for the right child index
+        }
+
+        // Return the index of the parent node
+        size_t parent_idx(size_t idx) {
+            return ________________;   
+            // Fill in the formula for the parent index
+        }
+    };
+    \end{verbatim}
+    \newpage
+    \begin{solution}
+    \begin{verbatim}
+        size_t left_child_idx(size_t idx) {
+        
+            return 2 * idx; 
+            
+        }
+        size_t right_child_idx(size_t idx) {
+        
+            return 2 * idx + 1;   
+            
+        }
+        size_t parent_idx(size_t idx) {
+        
+            return idx / 2;   
+            
+        }
+    \end{verbatim}
+    \end{solution}
+
+    \newpage
+    \part[3] To ensure the code functions correctly for all trees with $n$ nodes, what should the minimum \textbf{SIZE} be? You should justify your answer correctly.
+
+    \begin{solution}
+        $$\text{The minimum SIZE should be } 2^n$$
+        The worst case is that every internal node of the binary tree has only a right child. In this case, the recurrence relation for index of Node $N$ $I_n = 2I_{n-1} + 1$.\\
+        By solving the recurrence relation, we get the maximum index is $I_n = 2^n - 1$.\\
+        Since the root node is at index 1, the minimum SIZE should be $2^n - 1 + 1 = 2^n$.
+
+    \end{solution}
+
+    \part[4] Consider a complete binary tree, the maximum index in this array is 2025, what is the height and number of leaf nodes of this tree? You should justify your answer correctly.
+
+    \begin{solution}
+        Since it is a complete binary tree, and the maximum index in the array is 2025, so there are 2025 nodes in the tree.\\
+        Assume the height of the tree is $h$. $$2^{h+1} - 1 \geq 2025 \geq 2^h$$
+        $$10.98 \geq h \geq \log_2(2026) - 1 \geq 9.98$$
+        So the height of the tree is 10.\\
+        Up to level $h - 1 = 9$ there're $2^{10} - 1 = 1023$ nodes.\\
+        So there are $2025 - 1023 = 1002$ nodes in level 10.\\
+        A perfect binary tree with height $10$ has $2^{10} = 1024$ leaf nodes, so there are $\frac{1024-1002}{2} = 11$ leaf nodes at level 9.\\
+        So the total number of leaf nodes is $1002 + 11 = 1013$.
+    \end{solution}
+
+    
+    
+\end{parts}
+
