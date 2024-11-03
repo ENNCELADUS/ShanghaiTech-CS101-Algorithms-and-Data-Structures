@@ -1,8 +1,19 @@
 #include <iostream>
+#include <cstdio>
 #include <vector>
 #include <queue>
-#include <set>
+#include <unordered_map>
 #include <algorithm>
+
+void update_max_kinds(const std::queue<int> &players, std::vector<int> &ans, int current_types)
+{
+    auto temp = players;
+    while (!temp.empty())
+    {
+        ans[temp.front()] = std::max(ans[temp.front()], current_types);
+        temp.pop();
+    }
+}
 
 int main()
 {
@@ -10,7 +21,7 @@ int main()
      * @brief number of players
      */
     int n;
-    std::cin >> n;
+    scanf("%d", &n);
     int cnt_input = 2 * n;
 
     /**
@@ -26,88 +37,65 @@ int main()
     /**
      * @brief store the monsters outside
      */
-    std::set<int> outside_monsters;
+    std::unordered_map<int, int> monster_outside;
 
     /**
      * @brief store the max kinds of monsters outside for each player
      *
      */
-    std::vector<int> ans;
+    std::vector<int> ans(n + 1, 0);
 
+    int current_monster_types = 0;
     int login_id = 1;
 
-    while (cnt_input--)
+    for (int i = 0; i < cnt_input; i++)
     {
         int k;
-        std::cin >> k;
+        scanf("%d", &k);
         if (k == 1)
         {
             int c;
-            std::cin >> c;
+            scanf("%d", &c);
             std::vector<int> monsters;
+            monsters.reserve(c);
+
             for (int i = 0; i < c; ++i)
             {
                 int monster;
-                std::cin >> monster;
+                scanf("%d", &monster);
                 monsters.push_back(monster);
-                outside_monsters.insert(monster);
+                monster_outside[monster]++;
+                if (monster_outside[monster] == 1)
+                {
+                    current_monster_types++;
+                }
             }
 
-            // Update the max kinds
-            std::queue<int> temp = online_players;
-            while (!temp.empty())
-            {
-                int pid = temp.front();
-                temp.pop();
-                ans[pid] = std::max(ans[pid], (int)outside_monsters.size());
-            }
-
+            player_monsters[login_id] = std::move(monsters); // Move instead of copy
+            online_players.push(login_id);
+            update_max_kinds(online_players, ans, current_monster_types);
             login_id++;
         }
         else if (k == 2)
         {
-            if (!online_players.empty())
+            int logout_id = online_players.front();
+            online_players.pop();
+
+            for (const int &monster : player_monsters[logout_id])
             {
-                int logout_id = online_players.front();
-                online_players.pop();
-
-                for (int monster : player_monsters[logout_id])
+                if (--monster_outside[monster] == 0)
                 {
-                    bool should_erase = true;
-                    std::queue<int> temp = online_players;
-                    while (!temp.empty())
-                    {
-                        int pid = temp.front();
-                        temp.pop();
-                        if (std::find(player_monsters[pid].begin(),
-                                      player_monsters[pid].end(),
-                                      monster) != player_monsters[pid].end())
-                        {
-                            should_erase = false;
-                            break;
-                        }
-                    }
-                    if (should_erase)
-                    {
-                        outside_monsters.erase(monster);
-                    }
-                }
-
-                std::queue<int> temp = online_players;
-                while (!temp.empty())
-                {
-                    int pid = temp.front();
-                    temp.pop();
-                    ans[pid] = std::max(ans[pid], (int)outside_monsters.size());
+                    current_monster_types--;
                 }
             }
+
+            update_max_kinds(online_players, ans, current_monster_types);
         }
     }
 
-    // Output the answers
     for (int i = 1; i <= n; ++i)
     {
-        std::cout << ans[i] << "\n";
+        std::cout << ans[i] << '\n';
     }
 
     return 0;
