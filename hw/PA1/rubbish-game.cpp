@@ -1,9 +1,7 @@
 #include <iostream>
-#include <cstdio>
 #include <vector>
-#include <unordered_set>
+#include <unordered_map>
 #include <queue>
-#include <cmath>
 using namespace std;
 
 const int MAXN = 200005;
@@ -16,7 +14,7 @@ vector<int> logout_time;
 vector<vector<int>> player_monsters;
 vector<int> ans;
 int current_set_size = 0;
-bool monster_present[MAX_MONSTERS];
+int monster_count[MAX_MONSTERS];
 int st[4 * MAXN]; // Segment tree
 
 struct Event
@@ -54,7 +52,10 @@ int query(int node, int l, int r, int ql, int qr)
 
 int main()
 {
-    scanf("%d", &n);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    cin >> n;
     events.reserve(2 * n + 5);
     set_size.resize(2 * n + 5);
     ans.resize(n + 5);
@@ -68,18 +69,18 @@ int main()
     for (int i = 0; i < 2 * n; ++i)
     {
         int k;
-        scanf("%d", &k);
+        cin >> k;
         if (k == 1)
         {
             Event e;
             e.type = 1;
             e.player_id = ++player_counter;
             int c;
-            scanf("%d", &c);
+            cin >> c;
             e.monsters.resize(c);
             for (int j = 0; j < c; ++j)
             {
-                scanf("%d", &e.monsters[j]);
+                cin >> e.monsters[j];
             }
             events.push_back(e);
         }
@@ -101,14 +102,13 @@ int main()
             login_time[pid] = t;
             online_players.push(pid);
             player_monsters[pid] = e.monsters;
-
             for (int id : e.monsters)
             {
-                if (!monster_present[id])
+                if (monster_count[id] == 0)
                 {
-                    monster_present[id] = true;
                     current_set_size++;
                 }
+                monster_count[id]++;
             }
         }
         else if (e.type == 2)
@@ -124,9 +124,9 @@ int main()
             logout_time[pid] = t;
             for (int id : player_monsters[pid])
             {
-                if (monster_present[id])
+                monster_count[id]--;
+                if (monster_count[id] == 0)
                 {
-                    monster_present[id] = false;
                     current_set_size--;
                 }
             }
