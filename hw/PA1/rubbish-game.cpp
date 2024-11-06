@@ -1,63 +1,95 @@
-#include <iostream>
+#include <cstdio>
 #include <vector>
-#include <unordered_map>
 #include <queue>
 using namespace std;
 
-const int MAXN = 200005;
-const int MAX_MONSTERS = 400005;
+const int MAXN = 200003;
+const int MAX_MONSTERS = 400003;
 
 int n;
-vector<int> set_size;
+/**
+ * @brief Store the monster type
+ *
+ */
+vector<int> monster_set;
+
+/**
+ * @brief  Store the login time for each player
+ *
+ */
 vector<int> login_time;
 vector<int> logout_time;
+
+/**
+ * @brief Store the monsters for each player
+ *
+ */
 vector<vector<int>> player_monsters;
+
+/**
+ * @brief ans[pid] shows the maximum number of monsters when player pid is online.
+ *
+ */
 vector<int> ans;
-int current_set_size = 0;
+
+/**
+ * @brief Store the number of monsters for each type
+ *
+ */
 int monster_count[MAX_MONSTERS];
-int st[4 * MAXN]; // Segment tree
+
+/**
+ * @brief Segment tree to store the maximum number of monsters in a range
+ *
+ */
+int st[4 * MAXN];
 
 struct Event
 {
-    int type;             // 1 for login, 2 for logout
-    int player_id;        // Assigned during processing
+    int type; // 1 for login, 2 for logout
+    int player_id;
     vector<int> monsters; // Only for login events
 };
 
 vector<Event> events;
+
 queue<int> online_players;
 
-void build(int node, int l, int r)
+int current_monster_set = 0;
+
+void buildSegmentTree(int index, int left, int right)
 {
-    if (l == r)
+
+    if (left == right)
     {
-        st[node] = set_size[l];
+        st[index] = monster_set[left];
         return;
     }
-    int mid = (l + r) / 2;
-    build(node * 2, l, mid);
-    build(node * 2 + 1, mid + 1, r);
-    st[node] = max(st[node * 2], st[node * 2 + 1]);
+
+    int mid = (left + right) / 2;
+    buildSegmentTree(index * 2, left, mid);
+    buildSegmentTree(index * 2 + 1, mid + 1, right);
+    st[index] = max(st[index * 2], st[index * 2 + 1]);
 }
 
-int query(int node, int l, int r, int ql, int qr)
+int rangeQuery(int index, int left, int right, int queryLeft, int queryRight)
 {
-    if (qr < l || r < ql)
+    if (queryRight < left || right < queryLeft)
         return -1;
-    if (ql <= l && r <= qr)
-        return st[node];
-    int mid = (l + r) / 2;
-    return max(query(node * 2, l, mid, ql, qr), query(node * 2 + 1, mid + 1, r, ql, qr));
+    if (queryLeft <= left && right <= queryRight)
+        return st[index];
+
+    int mid = (left + right) / 2;
+
+    return max(rangeQuery(index * 2, left, mid, queryLeft, queryRight),
+               rangeQuery(index * 2 + 1, mid + 1, right, queryLeft, queryRight));
 }
 
 int main()
 {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    cin >> n;
+    scanf("%d", &n);
     events.reserve(2 * n + 5);
-    set_size.resize(2 * n + 5);
+    monster_set.resize(2 * n + 5);
     ans.resize(n + 5);
     login_time.resize(n + 5);
     logout_time.resize(n + 5);
@@ -66,21 +98,23 @@ int main()
     int player_counter = 0;
     int event_counter = 0;
 
-    for (int i = 0; i < 2 * n; ++i)
+    int input_row = 2 * n;
+    for (int i = 0; i < input_row; ++i)
     {
         int k;
-        cin >> k;
+        scanf("%d", &k);
         if (k == 1)
         {
             Event e;
             e.type = 1;
             e.player_id = ++player_counter;
+
             int c;
-            cin >> c;
+            scanf("%d", &c);
             e.monsters.resize(c);
             for (int j = 0; j < c; ++j)
             {
-                cin >> e.monsters[j];
+                scanf("%d", &e.monsters[j]);
             }
             events.push_back(e);
         }
@@ -88,12 +122,13 @@ int main()
         {
             Event e;
             e.type = 2;
-            e.player_id = -1; // To be assigned during processing
+            e.player_id = -1;
             events.push_back(e);
         }
     }
 
-    for (size_t t = 0; t < events.size(); ++t)
+    size_t event_size = events.size();
+    for (size_t t = 0; t < event_size; ++t)
     {
         Event &e = events[t];
         if (e.type == 1)
@@ -106,7 +141,7 @@ int main()
             {
                 if (monster_count[id] == 0)
                 {
-                    current_set_size++;
+                    current_monster_set++;
                 }
                 monster_count[id]++;
             }
@@ -115,8 +150,7 @@ int main()
         {
             if (online_players.empty())
             {
-                // Ignore the command if no player is online
-                set_size[t] = current_set_size;
+                monster_set[t] = current_monster_set;
                 continue;
             }
             int pid = online_players.front();
@@ -127,26 +161,26 @@ int main()
                 monster_count[id]--;
                 if (monster_count[id] == 0)
                 {
-                    current_set_size--;
+                    current_monster_set--;
                 }
             }
         }
-        set_size[t] = current_set_size;
+        monster_set[t] = current_monster_set;
     }
 
-    int m = events.size();
-    build(1, 0, m - 1);
+    int m = event_size;
+    buildSegmentTree(1, 0, m - 1);
 
     for (int pid = 1; pid <= player_counter; ++pid)
     {
         int l = login_time[pid];
         int r = logout_time[pid];
-        ans[pid] = query(1, 0, m - 1, l, r);
+        ans[pid] = rangeQuery(1, 0, m - 1, l, r);
     }
 
     for (int pid = 1; pid <= player_counter; ++pid)
     {
-        cout << ans[pid] << '\n';
+        printf("%d\n", ans[pid]);
     }
 
     return 0;
