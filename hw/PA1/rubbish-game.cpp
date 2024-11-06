@@ -96,7 +96,6 @@ int main()
     player_monsters.resize(n + 5);
 
     int player_counter = 0;
-    int event_counter = 0;
 
     int input_row = 2 * n;
     for (int i = 0; i < input_row; ++i)
@@ -127,8 +126,8 @@ int main()
         }
     }
 
-    size_t event_size = events.size();
-    for (size_t t = 0; t < event_size; ++t)
+    size_t event_counter = events.size();
+    for (size_t t = 0; t < event_counter; ++t)
     {
         Event &e = events[t];
         if (e.type == 1)
@@ -168,7 +167,7 @@ int main()
         monster_set[t] = current_monster_set;
     }
 
-    int m = event_size;
+    int m = event_counter;
     buildSegmentTree(1, 0, m - 1);
 
     for (int pid = 1; pid <= player_counter; ++pid)
