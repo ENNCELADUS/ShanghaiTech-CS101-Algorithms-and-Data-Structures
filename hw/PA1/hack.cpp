@@ -4,32 +4,42 @@
 #include <algorithm>
 using namespace std;
 
-const int MAXN = 100005;
-int a[MAXN];
-int current_value;
+const int MAXN = 100000;
+const int MAX_INSERTION = 5;
+int a[MAXN] = {0};
+int original_index[MAXN] = {};
+
+int current_value = 0;
 mt19937 engine;
 
 void buildArray(int first, int last, int pivotStrategy)
 {
-    if (first > last)
+    if (first >= last)
         return;
-    int n = last - first + 1;
+    int n = last - first;
+    if (n <= MAX_INSERTION)
+    {
+        for (int i = first; i < last; ++i)
+            a[i] = current_value++;
+        return;
+    }
+
     if (pivotStrategy == 2)
     {
-        uniform_int_distribution<int> dist(0, n - 1);
-        int pos = dist(engine); // random pivot
+        int pos = uniform_int_distribution<>(0, n - 1)(engine);
         int pivot_index = first + pos;
-        a[pivot_index] = current_value--;
-        buildArray(first, pivot_index - 1, pivotStrategy);
-        buildArray(pivot_index + 1, last, pivotStrategy);
+
+        // Assign the current maximum value to the pivot position
+        a[original_index[pivot_index]] = current_value++;
+
+        // Swap pivot to first position
+        swap(original_index[first], original_index[pivot_index]);
+
+        // Recursively build right subarrays
+        buildArray(first + 1, last, 2);
     }
     else if (pivotStrategy == 3)
     {
-        if (n == 1)
-        {
-            a[first] = current_value--;
-            return;
-        }
         uniform_int_distribution<int> dist1(0, n - 1);
         uniform_int_distribution<int> dist2(0, n - 2);
         uniform_int_distribution<int> dist3(0, n - 3);
@@ -47,18 +57,21 @@ void buildArray(int first, int last, int pivotStrategy)
 
         int pivot_index = first + temp[1];
 
-        a[pivot_index] = current_value--;
+        a[pivot_index] = current_value++;
 
-        buildArray(first, pivot_index - 1, pivotStrategy);
-        buildArray(pivot_index + 1, last, pivotStrategy);
+        buildArray(first, pivot_index, 3);
+        buildArray(pivot_index + 1, last, 3);
     }
 }
 
 int main()
 {
+    for (int i = 0; i < MAXN; i++)
+    {
+        original_index[i] = i;
+    }
     int pivotStrategy, seed;
     scanf(" %d %d", &pivotStrategy, &seed);
-    current_value = MAXN;
 
     engine.seed(seed);
 
@@ -71,11 +84,11 @@ int main()
     }
     else if (pivotStrategy == 2)
     {
-        buildArray(0, MAXN - 1, 2);
+        buildArray(0, MAXN, 2);
     }
     else if (pivotStrategy == 3)
     {
-        buildArray(0, MAXN - 1, 3);
+        buildArray(0, MAXN, 3);
     }
 
     for (int i = 0; i < MAXN; ++i)
