@@ -20,7 +20,7 @@ void buildArray(int first, int last, int pivotStrategy)
     if (n <= MAX_INSERTION)
     {
         for (int i = first; i < last; ++i)
-            a[i] = current_value++;
+            a[original_index[i]] = current_value++;
         return;
     }
 
@@ -55,17 +55,22 @@ void buildArray(int first, int last, int pivotStrategy)
         int temp[3] = {pos1, pos2, pos3};
         sort(temp, temp + 3);
 
-        int pivot_index = first + temp[1];
+        // Assign current values to first two positions
+        a[original_index[first + temp[0]]] = current_value++;
+        a[original_index[first + temp[1]]] = current_value++;
 
-        a[pivot_index] = current_value++;
+        // Swap the positions
+        swap(original_index[first + temp[0]], original_index[first + 1]);
+        swap(original_index[first + temp[1]], original_index[first]);
 
-        buildArray(first, pivot_index, 3);
-        buildArray(pivot_index + 1, last, 3);
+        // Recursively build remaining array
+        buildArray(first + 2, last, 3);
     }
 }
 
 int main()
 {
+    // freopen("out.txt", "w", stdout);
     for (int i = 0; i < MAXN; i++)
     {
         original_index[i] = i;
