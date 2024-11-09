@@ -1,4 +1,3 @@
-#include <cstdio>
 #include <iostream>
 #include <random>
 #include <algorithm>
@@ -29,7 +28,7 @@ void buildArray(int first, int last, int pivotStrategy)
         int pos = uniform_int_distribution<>(0, n - 1)(engine);
         int pivot_index = first + pos;
 
-        // Assign the current maximum value to the pivot position
+        // Assign the current minimum value to the pivot position
         a[original_index[pivot_index]] = current_value++;
 
         // Swap pivot to first position
@@ -55,28 +54,24 @@ void buildArray(int first, int last, int pivotStrategy)
         int temp[3] = {pos1, pos2, pos3};
         sort(temp, temp + 3);
 
-        // Assign current values to first two positions
         a[original_index[first + temp[0]]] = current_value++;
         a[original_index[first + temp[1]]] = current_value++;
 
-        // Swap the positions
         swap(original_index[first + temp[0]], original_index[first + 1]);
         swap(original_index[first + temp[1]], original_index[first]);
 
-        // Recursively build remaining array
         buildArray(first + 2, last, 3);
     }
 }
 
 int main()
 {
-    // freopen("out.txt", "w", stdout);
     for (int i = 0; i < MAXN; i++)
     {
         original_index[i] = i;
     }
     int pivotStrategy, seed;
-    scanf(" %d %d", &pivotStrategy, &seed);
+    cin >> pivotStrategy >> seed;
 
     engine.seed(seed);
 
