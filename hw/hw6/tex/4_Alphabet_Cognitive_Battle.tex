@@ -28,7 +28,56 @@ The following 4 questions are \textbf{independent} of each other, i.e. for each 
 
 \begin{solution}
 
-\vspace{2in}
+\begin{center}
+    \begin{tikzpicture}[]
+    \Tree
+    [.$\alpha$
+        [.$\beta$
+            [.$\delta$
+            ]
+            [.$\phi$
+            ]
+        ]
+        [.$\kappa$
+        ]
+    ]
+    \end{tikzpicture}
+
+    \begin{tikzpicture}[]
+    \Tree
+    [.$\alpha$
+        [.$\beta$
+            [.$\delta$
+            ]
+            [.$\phi$
+            ]
+        ]
+        [.$\kappa$
+            [.$\gamma$
+            ]
+            \edge[blank]; \node[blank]{};
+        ]
+    ]
+    \end{tikzpicture}
+    
+    \begin{tikzpicture}[]
+    \Tree
+    [.$\alpha$
+        [.$\beta$
+            [.$\delta$
+            ]
+            [.$\phi$
+            ]
+        ]
+        [.$\epsilon$
+            [.$\gamma$
+            ]
+            [.$\kappa$
+            ]
+        ]
+    ]
+    \end{tikzpicture}
+\end{center}
 
 \end{solution}
 
@@ -37,24 +86,73 @@ The following 4 questions are \textbf{independent} of each other, i.e. for each 
 
 \begin{solution}
 
-\vspace{2in}
+$$\epsilon < \delta$$
+$$\delta < \epsilon < \beta$$
+$$\beta < \epsilon < \phi$$
+$$\phi < \epsilon < \alpha$$
+$$\alpha < \epsilon < \gamma$$
 
 \end{solution}
 
 \part[2] If we know the last object we insert is $\phi$. What is the tree before inserting it? Symbols must be unique. You may only use the 6 printed symbols. If there are more than 3 correct answers, giving only 3 correct answers would lead to full credit.
 
 \begin{solution}
+\begin{center}
 
-\vspace{2in}
+\begin{tikzpicture}[]
+\Tree
+[.$\alpha$
+    [.$\beta$
+        [.$\delta$
+        ]
+        \edge[blank]; \node[blank]{};
+    ]
+    [.$\gamma$
+        \edge[blank]; \node[blank]{};
+        [.$\kappa$
+        ]
+    ]
+]
+\end{tikzpicture}
 
+\begin{tikzpicture}[]
+\Tree
+[.$\alpha$
+    [.$\delta$
+        \edge[blank]; \node[blank]{};
+        [.$\beta$
+        ]
+    ]
+    [.$\gamma$
+        \edge[blank]; \node[blank]{};
+        [.$\kappa$
+        ]
+    ]
+]
+\end{tikzpicture}
+
+\begin{tikzpicture}[]
+\Tree
+[.$\gamma$
+    [.$\beta$
+        [.$\delta$
+        ]
+        [.$\alpha$
+        ]
+    ]
+    [.$\kappa$
+        \edge[blank]; \node[blank]{};
+    ]
+]
+\end{tikzpicture}   
+\end{center}
 \end{solution}
 
 
 \part[3] If we don’t know the last object we insert, but we know we change the tree’s structure to maintain balance. What is the object we may insert? Please write down the possible objects. Symbols must be unique. You may only use the 6 printed symbols. If there are more than 3 correct answers, giving only 3 correct answers would lead to full credit. Giving any wrong answer will lead to zero credit.
 
 \begin{solution}
-
-\vspace{2in}
+$$\phi, \beta, \alpha$$
 
 \end{solution}
 

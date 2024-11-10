@@ -9,8 +9,44 @@ In this question we are going to see what's the difference between general Binar
 \part[3] Given an empty Binary Search tree, insert the sequence of integers $15, 20, 23, 10, 7, 5, 30, 25$ from left to right into the tree. Draw the final BST.
 
 \begin{solution}
-
-\vspace{2in}
+    \begin{center}
+        \begin{tikzpicture}[
+            level distance=1cm,
+            every node/.style={circle,draw,minimum size=0.8cm}
+        ]
+            % Root level
+            \node {15}
+                % Left subtree
+                child {
+                    node {10}
+                    child {
+                        node {7}
+                        child {
+                            node {5}
+                        }
+                        child[missing]
+                    }
+                    child[missing]
+                }
+                % Right subtree
+                child {
+                    node {20}
+                    child[missing]
+                    child {
+                        node {23}
+                        child [missing]
+                        child {
+                            node {30}
+                            child {
+                                node {25} 
+                            }
+                            child[missing]
+                        }
+                    }
+                };
+        \end{tikzpicture}
+    \end{center}
+    
 
 \end{solution}
 
@@ -18,7 +54,40 @@ In this question we are going to see what's the difference between general Binar
 
 \begin{solution}
 
-\vspace{2in}
+    \begin{center}
+        \begin{tikzpicture} [
+            level distance=1cm,
+            every node/.style={circle,draw,minimum size=0.8cm}
+        ]
+            % Root level
+            \node {10}
+                % Left subtree
+                child {
+                    node {7}
+                    child {
+                        node {5}
+                        child[missing]
+                    }
+                    child[missing]
+                }
+                % Right subtree
+                child {
+                    node {20}
+                    child {
+                        node {15}
+                    }
+                    child {
+                        node {25}
+                        child {
+                            node {23}
+                        }
+                        child {
+                            node {30}
+                        }
+                    }
+                };
+        \end{tikzpicture}
+    \end{center}
     
 \end{solution}
 
@@ -26,7 +95,39 @@ In this question we are going to see what's the difference between general Binar
 
 \begin{solution}
 
-\vspace{2in}
+\begin{center}
+        \begin{tikzpicture} [
+            level distance=1cm,
+            every node/.style={circle,draw,minimum size=0.8cm}
+        ]
+            % Root level
+            \node {20}
+                % Left subtree
+                child {
+                    node {10}
+                    child {
+                        node {5}
+                    }
+                    child {
+                        node {15}
+                        child [missing]
+                        child [missing]
+                    }
+                }
+                child [missing]
+                % Right subtree
+                child {
+                    node {25}
+                    child {
+                        node {23}
+                        child [missing]
+                    }
+                    child {
+                        node {30}
+                    }
+                };
+        \end{tikzpicture}
+    \end{center}
 
 \end{solution}
 
@@ -35,8 +136,28 @@ In this question we are going to see what's the difference between general Binar
 $D_{max}=k_1\times 2^n+k_2\times B^n+k_3\times(-\frac{1}{B})^n$, please write down the value of B and $k_i$.
 \begin{solution}
 
-\vspace{2in}
+$$D_{max} = L_{\text{max}} - R_{\text{min}}$$
+    
+    where $L_{\text{max}}$ is the maximum number of nodes in the left subtree and $R_{\text{min}}$ is the minimum number of nodes in the right subtree.
+    The maximum height of the left subtree should be $n-1$ and the minimum height of the right subtree should be $n-2$.
+    So we have:
+    $$L_{\text{max}} = 2^{n} - 1$$
 
+    Let $R_{\text{min}} = N(h)$ denotes the minimum number of nodes in an AVL tree with height $h$. We have:
+    $$N(h) = N(h-1) + N(h-2) + 1$$
+    $$N(h) + 1 = [N(h - 1) + 1] + [N(h - 2) + 1]$$
+    Let $M(h) = N(h) + 1$, we have:
+    $$M(h) = M(h - 1) + M(h - 2)$$
+    $$M(h) = c_1 \times \left(\frac{1 + \sqrt{5}}{2}\right)^h + c_2 \times \left(\frac{1 - \sqrt{5}}{2}\right)^h$$
+    Since $N(0) = 1$ and $N(1) = 2$, we have:
+    $$M(0) = 2 = c_1 + c_2$$
+    So we can get that $c_1 = \frac{5+2\sqrt{5}}{2}$ and $c_2 = \frac{5 - 2\sqrt{5}}{2}$.
+    So we can get that 
+    $$N(h) =  \frac{5+2\sqrt{5}}{2} \left(\frac{1 + \sqrt{5}}{2}\right)^h + \frac{5 - 2\sqrt{5}}{2} \left(\frac{1 - \sqrt{5}}{2}\right)^h - 1$$
+    Therefore, we have:
+    $$D_{max} = 2^{n} - 1 - \left(\frac{5+2\sqrt{5}}{2} \left(\frac{1 + \sqrt{5}}{2}\right)^{n-2} + \frac{5 - 2\sqrt{5}}{2} \left(\frac{1 - \sqrt{5}}{2}\right)^{n-2} - 1\right)$$
+    $$ = 2^{n} - \frac{5+2\sqrt{5}}{2} \left(\frac{1 + \sqrt{5}}{2}\right)^{n-2} - \frac{5 - 2\sqrt{5}}{2} \left(\frac{1 - \sqrt{5}}{2}\right)^{n-2}$$
+    Hence, we have $B = \frac{1 + \sqrt{5}}{2}$, $k_1 = 1$, $k_2 = -\frac{5+\sqrt{5}}{10}$, $k_3 = -\frac{5 - \sqrt{5}}{10}$.
 \end{solution}
     
 \end{parts}
