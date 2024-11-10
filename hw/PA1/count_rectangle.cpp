@@ -40,31 +40,26 @@ LL divide_and_conquer(int lower, int upper)
         return 0;
     int mid = (lower + upper) >> 1;
     LL result = 0;
-    result += divide_and_conquer(lower, mid);     // Solve for lower half
-    result += divide_and_conquer(mid + 1, upper); // Solve for upper half
+    result += divide_and_conquer(lower, mid);
+    result += divide_and_conquer(mid + 1, upper);
 
-    // Sort both halves by x-coordinate
     sort(points + lower, points + mid + 1);
     sort(points + mid + 1, points + upper + 1);
 
     int index_lower = lower;
     lower_count = upper_count = 0;
 
-    // Merge step: count rectangles across halves
     for (int i = mid + 1; i <= upper; ++i)
     {
         int x = points[i].first, y = points[i].second;
 
-        // Update stack_upper to maintain points with increasing y-coordinate
         while (upper_count != 0 && points[stack_upper[upper_count]].second > y)
         {
             upper_count--;
         }
 
-        // Process lower half points with x-coordinate less than current upper point
         while (index_lower <= mid && points[index_lower].first < x)
         {
-            // Update stack_lower to maintain points with non-increasing y-coordinate
             while (lower_count != 0 && points[stack_lower[lower_count]].second < points[index_lower].second)
             {
                 lower_count--;
@@ -73,7 +68,6 @@ LL divide_and_conquer(int lower, int upper)
             index_lower++;
         }
 
-        // Count valid rectangles
         if (upper_count == 0)
         {
             result += lower_count;
@@ -91,12 +85,12 @@ LL divide_and_conquer(int lower, int upper)
 int main()
 {
     int n;
-    cin >> n;
+    scanf("%d", &n);
     for (int i = 0; i < n; ++i)
     {
-        cin >> points[i].first >> points[i].second;
+        scanf("%d %d", &points[i].first, &points[i].second);
     }
     sort(points, points + n, compare_by_y);
-    cout << divide_and_conquer(0, n - 1) << '\n';
+    printf("%lld\n", divide_and_conquer(0, n - 1));
     return 0;
 }
