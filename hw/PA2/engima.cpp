@@ -20,34 +20,45 @@ struct StackNode
 const ull P = 1000003;
 const ull Q = 1000033;
 
-// Declare vectors globally
+/**
+ * @brief Vector to store the nodes of the tree.
+ * Each node contains its color and indices of its left and right children.
+ */
 vector<Node> tree;
+
+/**
+ * @brief Vector to store the hash values of the subtrees.
+ * hash_val[i] stores the hash value of the subtree rooted at node i.
+ */
 vector<ull> hash_val;
+
+/**
+ * @brief Vector to store the mirror hash values of the subtrees.
+ * mirror_hash_val[i] stores the mirror hash value of the subtree rooted at node i.
+ */
 vector<ull> mirror_hash_val;
+
+/**
+ * @brief Vector to store the sizes of the subtrees.
+ * size_val[i] stores the size of the subtree rooted at node i.
+ */
 vector<int> size_val;
 
 int main()
 {
     int n;
-    // Read the number of nodes
     scanf("%d", &n);
-
-    // Initialize tree with 1-based indexing
     tree.resize(n + 1);
 
-    // Read colors of the nodes
     for (int i = 1; i <= n; ++i)
     {
         scanf("%d", &tree[i].color);
     }
-
-    // Read children of each node
     for (int i = 1; i <= n; ++i)
     {
         scanf("%d %d", &tree[i].left, &tree[i].right);
     }
 
-    // Initialize hash, mirror_hash, and size arrays
     hash_val.resize(n + 1, 0);
     mirror_hash_val.resize(n + 1, 0);
     size_val.resize(n + 1, 0);

@@ -15,6 +15,13 @@ int main()
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
+    // std::ifstream inputFile("sample2.in");
+    // if (!inputFile)
+    // {
+    //     std::cerr << "Unable to open file sample2.in";
+    //     return 1; // Return an error code
+    // }
+
     int n;
     cin >> n;
 
@@ -104,5 +111,6 @@ int main()
 
     cout << max_size;
 
+    // inputFile.close();
     return 0;
 }
