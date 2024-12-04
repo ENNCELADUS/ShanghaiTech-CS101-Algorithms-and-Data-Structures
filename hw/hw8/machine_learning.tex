@@ -10,5 +10,24 @@ Your task is $\forall 2\leq i \leq |V|$, find a path from $1$st component to $i$
 \textbf{Hint:} Recall how Kruskal's works. You can use any algorithm taught in class directly.
 
 \begin{solution}
-
+    \section{Algorithm Steps}
+    \begin{enumerate}
+        \item Consider the components as vertices and the wires as edges of a connected graph $G=(V, E)$, and the maximum transmission speed limit as the weight of the edges.
+        \item Sort the edges set $E$ in non-increasing order based on the weight.
+        \item Use a Disjoint Set data structure to maintain connected components.\\ 
+        For each edge $e_i = (u_i,v_i,s_i)$:
+        If $u_i$ and $v_i$ are in different components, add the edge to the MST and unite the two components.\\
+        Continue this process until all components are connected.
+        \item After constructing the MST, perform a BFS on the MST from the 1st component to find find the path from the 1st component to any other component.
+    \end{enumerate}
+    \section{Correctness}
+        Kruskal's Algorithm ensures that we are selecting the largest available edges first so that the MST contains the optimal path (with maximum speed limit) between any two components.
+    \section{Time Complexity}
+        \begin{itemize}
+            \item Sorting the edges takes $O(m \log m)$, where $m$ is the number of edges.
+            \item Union-Find operations (with path compression and union by rank) take $O(\alpha(n))$ per operation. Over all $m$ edges, this gives a time complexity of $O(m \alpha(n))$.
+            \item A DFS or BFS to find the path from component 1 to any other component takes $O(n)$.
+        \end{itemize}
+        Thus, the total time complexity is $O(m \log m)$.
+        
 \end{solution}

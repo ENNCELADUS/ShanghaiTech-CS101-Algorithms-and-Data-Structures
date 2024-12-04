@@ -20,7 +20,7 @@ Write your answers in the following table.
 		\hline
 		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 		% YOUR ANSWER HERE.
-		    &     &     &     &     &     \\
+		  BD  &  AC   &  ABCD   &  ABD   &  A   &  AD   \\
 		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 		\hline
 	\end{tabular}
@@ -30,35 +30,35 @@ Write your answers in the following table.
     \part[2] A planar graph is a graph which can be embedded in a plane i.e. you can find a way to put all vertices on the plane where the edges will not intersect with each other. Which of the statement(s) is/are correct?
     \begin{choices}
         \choice $\forall n\leq 5, K_n$ is planar. $K_n$ means the complete graph with $n$ vertices.
-        \choice $K_6$ is not planar.
+        \CorrectChoice $K_6$ is not planar.
         \choice DAGs are planar.
-        \choice A tree is planar.
+        \CorrectChoice A tree is planar.
         \choice Bipartite graphs are planar.
     \end{choices}
 
     \part[2] Given a graph $G=(V,E)$, $w(e)$ indicates the weight of edge $e$. Which of the statement(s) is/are correct?
     \begin{choices}
-        \choice Both Kruskal's and Prim's algorithms can correctly find the MST even when $\exists e, w(e)<0$.
+        \CorrectChoice Both Kruskal's and Prim's algorithms can correctly find the MST even when $\exists e, w(e)<0$.
         \choice Suppose $G$ is connected and $|E| = \omega(|V|)$, $G$ has a unique MST if and only if $\forall e,e'\in E, w(e) = w(e') \Leftrightarrow e = e'$ i.e. weights of edges are distinct.
-        \choice Suppose $G' = (V,E)$ is the same graph as $G$ with different weight function $v(e)$. If they share a same MST $T$, then $T$ is also the MST of $G$ with weights $u(e) = w(e) + v(e)$.
+        \CorrectChoice Suppose $G' = (V,E)$ is the same graph as $G$ with different weight function $v(e)$. If they share a same MST $T$, then $T$ is also the MST of $G$ with weights $u(e) = w(e) + v(e)$.
         \choice If $G$ contains multi-edges i.e. $G$ is not simple, then Kruskal's algorithm will fail but Prim's won't fail when finding MST.
     \end{choices}
 
 	\part[2] Given a graph $G=(V,E)$, which of the following is(are) correct? 
 	\begin{choices}
-		\choice If $G$ is a complete graph with $4$ vertices, then the number of spanning trees of $G$ is $16$.
-		\choice After Kruskal's algorithm, we choose $m$ edges, then the number of connected components of $G$ is $|V|-m$.
-		\choice If $G$ is stored in adjacency matrix, then the total time complexity of Kruskal's algorithm can reach $\Theta(|V|^2+|E|\log|E|)$.
-        \choice Suppose $G$ is connected and $|V| = |E|$, the maximum number of spanning trees of $G$ can reach $\Theta(|V|)$.
+		\CorrectChoice If $G$ is a complete graph with $4$ vertices, then the number of spanning trees of $G$ is $16$.
+		\CorrectChoice After Kruskal's algorithm, we choose $m$ edges, then the number of connected components of $G$ is $|V|-m$.
+		\CorrectChoice If $G$ is stored in adjacency matrix, then the total time complexity of Kruskal's algorithm can reach $\Theta(|V|^2+|E|\log|E|)$.
+        \CorrectChoice Suppose $G$ is connected and $|V| = |E|$, the maximum number of spanning trees of $G$ can reach $\Theta(|V|)$.
 	\end{choices}
     
     \part[2] Let $G$ be a weighted undirected graph with positive weights where edge $e$ has weight $w_e\in \mathbb{R}^+$ for all $e \in E$. A new graph $G'$, which is a copy of $G$, and the weight of each edge $e$ in $G'$ is transformed using a function $f(w_e)$. Which of the following statements is/are true?
 
     \begin{choices} 
-        \choice If $f(w_e) = w_e^2$, then any MST in $G$ is also an MST in $G'$.
-        \choice If $f(w_e) = 2^{w_e}$, then any MST in $G$ is also an MST in $G'$.
+        \CorrectChoice If $f(w_e) = w_e^2$, then any MST in $G$ is also an MST in $G'$.
+        \CorrectChoice If $f(w_e) = 2^{w_e}$, then any MST in $G$ is also an MST in $G'$.
         \choice If $f(w_e) = \frac1 {w_e}$, then any MST in $G$ is also an MST in $G'$.
-        \choice If $f(w_e) = \log (w_e)$, then any MST in $G$ is also an MST in $G'$.
+        \CorrectChoice If $f(w_e) = \log (w_e)$, then any MST in $G$ is also an MST in $G'$.
     \end{choices}
 
 	\part[2] What is the number of spanning trees of following graph?
@@ -86,7 +86,7 @@ Write your answers in the following table.
     \end{tikzpicture}
     \end{center}
 	\begin{choices}
-		\choice 32
+		\CorrectChoice 32
 		\choice 34
 		\choice 36
 		\choice 38
@@ -94,10 +94,10 @@ Write your answers in the following table.
 
         \part[2] Which of the following statements are true for MST(Minimum Spanning Tree)?
         \begin{choices}
-            \choice Suppose $G$ has multiple MSTs. For each minimum spanning tree $T$ of a graph $G$, there is a way to sort the edges of $G$ in Kruskal’s algorithm so that the algorithm returns $T$.
+            \CorrectChoice Suppose $G$ has multiple MSTs. For each minimum spanning tree $T$ of a graph $G$, there is a way to sort the edges of $G$ in Kruskal’s algorithm so that the algorithm returns $T$.
             \choice Prim's algorithm is a divide-and-conquer algorithm because it divides the graph into $S$ and $V-S$ then solve.
             \choice If we use binary heap to optimize Prim's algorithm when choosing the next edge, it will always have a better time complexity than the original algorithm on any graph.
-            \choice If we add a new edge $e = (u,v)$ into a graph $G=(V,E)$ with unique MST to get a new graph $G' = (V,E\cup\{e\})$. There is at most $1$ edge difference between the MST of $G$ and $G'$.
+            \CorrectChoice If we add a new edge $e = (u,v)$ into a graph $G=(V,E)$ with unique MST to get a new graph $G' = (V,E\cup\{e\})$. There is at most $1$ edge difference between the MST of $G$ and $G'$.
         \end{choices}
 
 \end{parts}
