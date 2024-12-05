@@ -10,11 +10,36 @@ struct Node
 
 typedef unsigned long long ull;
 
+const ull P1 = 1000000003;
+const ull P2 = 10000000033;
+const ull MOD = 10e9 + 7;
+
+ull combine_hash(ull a, ull b)
+{
+    ull res = a + b;
+    if (res >= MOD)
+        res -= MOD;
+    return res;
+}
+
+ull multiply_mod(ull a, ull b)
+{
+    ull res = a * b;
+    res = (res >> 61) + (res & MOD);
+    if (res >= MOD)
+        res -= MOD;
+    return res;
+}
+
+struct StackNode
+{
+    int node;
+    bool visited;
+};
+stack<StackNode> stk;
+
 int main()
 {
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
-
     // std::ifstream inputFile("sample2.in");
     // if (!inputFile)
     // {
@@ -25,54 +50,52 @@ int main()
     int n;
     cin >> n;
 
-    // 1-based indexing
+    /**
+     * @brief Vector to store the nodes of the tree.
+     * Each node contains its color and indices of its left and right children.
+     */
     vector<Node> tree(n + 1);
 
-    // Read colors
     for (int i = 1; i <= n; ++i)
     {
-        cin >> tree[i].color;
+        scanf("%d", &tree[i].color);
     }
-
-    // Read children
     for (int i = 1; i <= n; ++i)
     {
-        cin >> tree[i].left >> tree[i].right;
+        scanf("%d %d", &tree[i].left, &tree[i].right);
     }
 
-    // Hash parameters
-    const ull P = 1000003;
-    const ull Q = 1000033;
-
-    // Initialize hash and size arrays
+    /**
+     * @brief Vector to store the hash values of the subtrees.
+     * hash_val[i] stores the hash value of the subtree rooted at node i.
+     */
     vector<ull> normal_hash(n + 1, 0);
+
+    /**
+     * @brief Vector to store the mirror hash values of the subtrees.
+     * mirror_hash_val[i] stores the mirror hash value of the subtree rooted at node i.
+     */
     vector<ull> mirror_hash(n + 1, 0);
+
+    /**
+     * @brief Vector to store the sizes of the subtrees.
+     * size_val[i] stores the size of the subtree rooted at node i.
+     */
     vector<int> size_val(n + 1, 0);
 
-    // Iterative post-order traversal
-    struct StackNode
-    {
-        int node;
-        bool visited;
-    };
-
-    stack<StackNode> stk;
     stk.push(StackNode{1, false});
-
-    int max_size = 1; // At least one node is symmetric
+    int max_size = 1;
 
     while (!stk.empty())
     {
         StackNode current = stk.top();
         stk.pop();
-
         int u = current.node;
         if (u == -1)
             continue;
 
         if (!current.visited)
         {
-            // Post-order: left, right, node
             stk.push(StackNode{u, true});
             if (tree[u].right != -1)
             {
@@ -85,23 +108,20 @@ int main()
         }
         else
         {
-            // Compute hashes
             ull left_normal = (tree[u].left != -1) ? normal_hash[tree[u].left] : 0;
             ull left_mirror = (tree[u].left != -1) ? mirror_hash[tree[u].left] : 0;
-
             ull right_normal = (tree[u].right != -1) ? normal_hash[tree[u].right] : 0;
             ull right_mirror = (tree[u].right != -1) ? mirror_hash[tree[u].right] : 0;
 
-            // Compute normal and mirror hashes
-            normal_hash[u] = tree[u].color * P * P + left_normal * P + right_normal;
-            mirror_hash[u] = tree[u].color * P * P + right_mirror * P + left_mirror;
+            normal_hash[u] = combine_hash(multiply_mod(tree[u].color, P1),
+                                          combine_hash(multiply_mod(left_normal, P2), right_normal));
+            mirror_hash[u] = combine_hash(multiply_mod(tree[u].color, P1),
+                                          combine_hash(multiply_mod(right_mirror, P2), left_mirror));
 
-            // Compute size
             int left_size = (tree[u].left != -1) ? size_val[tree[u].left] : 0;
             int right_size = (tree[u].right != -1) ? size_val[tree[u].right] : 0;
             size_val[u] = 1 + left_size + right_size;
 
-            // Check symmetry: normal_hash == mirror_hash
             if (normal_hash[u] == mirror_hash[u])
             {
                 max_size = max(max_size, size_val[u]);
@@ -109,8 +129,9 @@ int main()
         }
     }
 
-    cout << max_size;
+    cout << max_size << endl;
 
     // inputFile.close();
+
     return 0;
 }
