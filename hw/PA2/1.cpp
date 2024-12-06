@@ -8,7 +8,7 @@ struct Node
     int right;
 };
 
-typedef unsigned long long ull;
+using ull = unsigned long long;
 
 const ull P1 = 1000000003;
 const ull P2 = 10000000033;
