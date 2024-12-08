@@ -43,37 +43,78 @@ void update(Node *u)
     u->sum = u->s + u->child[0]->sum + u->child[1]->sum;
 }
 
-// Single rotation on node u around its parent v.
-// After rotation, u moves up in place of v.
+// Perform a single rotation on node u.
 void rotate(Node *u)
 {
     Node *v = u->parent;
+    if (v == dummyptr)
+        return; // Cannot rotate the dummy root.
+
+    // Determine if u is a right child of v
     int u_is_right_child_of_v = (u == v->child[1]);
 
-    // Move u's opposite subtree to v
-    v->child[u_is_right_child_of_v] = u->child[!u_is_right_child_of_v];
-    if (u->child[!u_is_right_child_of_v] != dummyptr)
-        u->child[!u_is_right_child_of_v]->parent = v;
-
-    u->child[!u_is_right_child_of_v] = v;
-    u->parent = v->parent;
-    if (v->parent != dummyptr)
+    if (u_is_right_child_of_v)
     {
-        int v_is_right_child = (v == v->parent->child[1]);
-        v->parent->child[v_is_right_child] = u;
+        // Perform Left Rotation
+        printf("Performing Left Rotation on Node %d\n", v->s);
+        v->child[1] = u->child[0];
+        if (u->child[0] != dummyptr)
+            u->child[0]->parent = v;
+
+        u->child[0] = v;
+        u->parent = v->parent;
+
+        if (v->parent != dummyptr)
+        {
+            if (v == v->parent->child[0])
+                v->parent->child[0] = u;
+            else
+                v->parent->child[1] = u;
+        }
+        else
+        {
+            tree.root = u;
+        }
+        v->parent = u;
+
+        // Update heights and sizes
+        update(v);
+        update(u);
     }
     else
     {
-        tree.root = u;
-    }
-    v->parent = u;
+        // Perform Right Rotation
+        printf("Performing Right Rotation on Node %d\n", v->s);
+        v->child[0] = u->child[1];
+        if (u->child[1] != dummyptr)
+            u->child[1]->parent = v;
 
-    update(v);
-    update(u);
+        u->child[1] = v;
+        u->parent = v->parent;
+
+        if (v->parent != dummyptr)
+        {
+            if (v == v->parent->child[0])
+                v->parent->child[0] = u;
+            else
+                v->parent->child[1] = u;
+        }
+        else
+        {
+            tree.root = u;
+        }
+        v->parent = u;
+
+        // Update heights and sizes
+        update(v);
+        update(u);
+    }
 }
 
-// Update and balance from u to the root.
-// Check balance factors and do rotations if needed.
+// Check and correct imbalances from u to root.
+// If an imbalance is Case 1 (LL or RR), Perform the single rotation once.
+// If an imbalance is Case 2 (LR or RL), Perform the single rotation twice.
+// If an imbalance is Case 3 (L- or R-), Perform the single rotation once.
 void update_and_balance(Node *u)
 {
     while (u != dummyptr)
@@ -81,36 +122,46 @@ void update_and_balance(Node *u)
         update(u);
         int balance = u->child[0]->height - u->child[1]->height;
 
+        printf("Node %d has balance factor %d\n", u->s, balance);
+
         if (balance > 1)
         {
+            // Left heavy
             Node *l = u->child[0];
             int lbalance = l->child[0]->height - l->child[1]->height;
+            printf("Node %d is Left Heavy. Child %d has balance factor %d\n", u->s, l->s, lbalance);
             if (lbalance >= 0)
             {
                 // LL case
+                printf("Detected LL case at Node %d\n", u->s);
                 rotate(l);
             }
             else
             {
                 // LR case
-                rotate(l->child[1]);
-                rotate(l);
+                printf("Detected LR case at Node %d\n", u->s);
+                rotate(l->child[1]); // First rotate left on left child's right child
+                rotate(u);           // Then rotate right on left child
             }
         }
         else if (balance < -1)
         {
+            // Right heavy
             Node *r = u->child[1];
             int rbalance = r->child[0]->height - r->child[1]->height;
+            printf("Node %d is Right Heavy. Child %d has balance factor %d\n", u->s, r->s, rbalance);
             if (rbalance <= 0)
             {
                 // RR case
+                printf("Detected RR case at Node %d\n", u->s);
                 rotate(r);
             }
             else
             {
                 // RL case
-                rotate(r->child[0]);
-                rotate(r);
+                printf("Detected RL case at Node %d\n", u->s);
+                rotate(r->child[0]); // First rotate right on right child's left child
+                rotate(u);
             }
         }
 
@@ -118,11 +169,13 @@ void update_and_balance(Node *u)
     }
 }
 
-// Insert x into the AVL. Stable insertion: duplicates go to the right.
+// Subtask 1: Insert x into the AVL, and maintain the balance.
+// Insertion is stable. In other words, the last inserted node should be the last node in in-order traversal among those who have the same value.
 void insert(int x)
 {
     Node *u = tree.root;
     Node *p = dummyptr;
+    // Find position to insert
     while (u != dummyptr)
     {
         p = u;
@@ -132,23 +185,34 @@ void insert(int x)
             u = u->child[1];
     }
 
+    // Create new node with height 0
     Node *new_node = new Node{1, 0, x, x, p, dummyptr, dummyptr};
     if (p == dummyptr)
     {
         tree.root = new_node;
+        printf("Inserted %d as root\n", x);
     }
     else
     {
         if (x < p->s)
+        {
             p->child[0] = new_node;
+            printf("Inserted %d as left child of %d\n", x, p->s);
+        }
         else
+        {
             p->child[1] = new_node;
+            printf("Inserted %d as right child of %d\n", x, p->s);
+        }
     }
 
+    // Rebalance the tree
     update_and_balance(p == dummyptr ? new_node : p);
 }
 
-// Find x in the AVL. If multiple same values, return the shallowest one.
+// Subtask 2: Find x in the AVL.
+// If x not found, return dummyptr.
+// If there are multiple nodes with node.s==x, return the node with the smallest depth.
 Node *find(int x)
 {
     Node *u = tree.root;
@@ -158,21 +222,20 @@ Node *find(int x)
         if (u->s == x)
         {
             ans = u;
-            break;
+            printf("Found node %d\n", x);
+            break; // Found the shallowest occurrence
         }
         else if (x < u->s)
-        {
             u = u->child[0];
-        }
         else
-        {
             u = u->child[1];
-        }
     }
+    if (ans == dummyptr)
+        printf("Node %d not found\n", x);
     return ans;
 }
 
-// Find the minimum node in a subtree.
+// Helper to find the minimum node in a subtree.
 Node *subtree_min(Node *u)
 {
     while (u->child[0] != dummyptr)
@@ -180,23 +243,26 @@ Node *subtree_min(Node *u)
     return u;
 }
 
-// Erase x from the AVL. If multiple, erase the shallowest one.
-// If not found, do nothing.
+// Subtask 3: Erase x from the AVL, and maintain the balance.
+// If x not found, just do nothing and return.
+// If there are multiple nodes with node.s==x, erase the node with the smallest depth.
+// If the erased node has two children, replace it with the first node of in-order traversal of its right subtree.
 void erase(int x)
 {
     Node *u = find(x);
     if (u == dummyptr)
-        return;
+        return; // Not found
 
     Node *p = u->parent;
+
     if (u->child[0] != dummyptr && u->child[1] != dummyptr)
     {
-        // Two children, swap with successor
+        // Node has two children, find successor
         Node *nxt = subtree_min(u->child[1]);
+        printf("Swapping node %d with successor node %d\n", u->s, nxt->s);
         // Swap values
-        int temp = u->s;
         u->s = nxt->s;
-        nxt->s = temp;
+        // Now delete nxt
         u = nxt;
         p = u->parent;
     }
@@ -205,23 +271,36 @@ void erase(int x)
     Node *child = (u->child[0] != dummyptr) ? u->child[0] : u->child[1];
     if (p != dummyptr)
     {
-        int u_is_right = (u == p->child[1]);
-        p->child[u_is_right] = child;
+        if (u == p->child[0])
+        {
+            p->child[0] = child;
+            printf("Replaced node %d with its left child %d\n", u->s, (child != dummyptr) ? child->s : 0);
+        }
+
+        else
+        {
+            p->child[1] = child;
+            printf("Replaced node %d with its right child %d\n", u->s, (child != dummyptr) ? child->s : 0);
+        }
     }
     else
     {
         tree.root = child;
+        printf("Replaced root with %d\n", (child != dummyptr) ? child->s : 0);
     }
     if (child != dummyptr)
         child->parent = p;
 
+    // Disconnect the node
     u->child[0] = u->child[1] = dummyptr;
+    printf("Deleted node %d\n", u->s);
     delete u;
 
+    // Rebalance the tree
     update_and_balance(p);
 }
 
-// kth: find the k-th smallest element in the AVL.
+// Find the k-th smallest element in the AVL.
 int kth(int k)
 {
     Node *u = tree.root;
@@ -229,36 +308,36 @@ int kth(int k)
     {
         int left_size = u->child[0]->size;
         if (k == left_size + 1)
-        {
             return u->s;
-        }
         else if (k <= left_size)
-        {
             u = u->child[0];
-        }
         else
         {
-            k = k - left_size - 1;
+            k -= left_size + 1;
             u = u->child[1];
         }
     }
-    return -1; // Should not happen if k is valid.
+    return -1; // Should not happen if k is valid
 }
 
-// ans(k): Find the minimum ans as described in the statement.
+// ans(k): Find the minimum ans as described in the problem statement.
 int ans(int k)
 {
     Node *root = tree.root;
+    if (root->size == 0)
+        return 0; // No elements
+
     int m = root->size;
     int sum_all = root->sum;
     int divisor = k + 1;
-    int target = (sum_all + divisor - 1) / divisor; // ceiling division
+    // Ceiling division to avoid floating point
+    int target = (sum_all + divisor - 1) / divisor;
 
-    // Find smallest t with prefix_sum[t] >= target
+    // Find the smallest t with prefix_sum[t] >= target
     Node *u = root;
     int prefix_count = 0;
     int prefix_sum = 0;
-    int t = m;
+    int t = m; // Default t = m
 
     while (u != dummyptr)
     {
@@ -275,8 +354,8 @@ int ans(int k)
         }
         else
         {
-            prefix_sum += (left_sum + u->s);
-            prefix_count += (left_size + 1);
+            prefix_sum += left_sum + u->s;
+            prefix_count += left_size + 1;
             u = u->child[1];
         }
     }
@@ -302,7 +381,7 @@ int ans(int k)
         else
         {
             prefix_sum += (left_sum + u->s);
-            prefix_count += (left_size + 1);
+            prefix_count += left_size + 1;
             u = u->child[1];
         }
     }
