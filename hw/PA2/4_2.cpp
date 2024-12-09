@@ -210,23 +210,31 @@ Node *find(int x)
 // If the erased node has two children, replace it with the first node of in-order traversal of its right subtree.
 void erase(int x)
 {
+    // Find the node to erase
     Node *u = find(x);
     if (u == dummyptr)
         return;
 
+    // Node to be deleted
     Node *del = u;
+
+    // If the node has two children, replace it with the first node of in-order traversal of its right subtree.
     if (u->child[0] != dummyptr && u->child[1] != dummyptr)
     {
         Node *succ = u->child[1];
         while (succ->child[0] != dummyptr)
             succ = succ->child[0];
 
+        // Replace u with successor
         u->s = succ->s;
+
+        // Update del to be the successor
         del = succ;
     }
 
     Node *child = (del->child[0] != dummyptr) ? del->child[0] : del->child[1];
 
+    // Replace del with child
     if (del->parent == dummyptr)
     {
         tree.root = child;
@@ -242,11 +250,14 @@ void erase(int x)
     if (child != dummyptr)
         child->parent = del->parent;
 
+    // Save the parent to balance
     Node *parent = del->parent;
 
+    // Delete the del node
     del->child[0] = del->child[1] = del->parent = dummyptr;
     delete del;
 
+    // Balance the tree from parent to root
     while (parent != dummyptr)
     {
         update(parent);
