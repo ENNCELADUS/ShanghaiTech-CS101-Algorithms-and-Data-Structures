@@ -24,7 +24,31 @@ You should give out the steps of your algorithm (\textbf{as efficient as possibl
 
 
 \textbf{Hint:} Try to create a new graph instead of modifying the algorithm known.
-\begin{solution} \\
-    \vspace{2in}
 
+\newpage
+\begin{solution}
+
+\begin{algorithmic}
+\State \textbf{1. Construct a New Graph} $G' = (V, E')$:
+\State \quad $V' = V$, $E' = E$
+\State \quad Assign each edge $(u,v)$ with a new weight $w'(u,v) = F(v) + 1$
+
+\State \textbf{2. Initialize Distances}:
+\State \quad Set $\text{dist}(s) = F(s)$
+\State \quad Create vertex priority queue $Q$ with $\text{dist}(s)$ as the key
+\State \quad Set the distance of $\forall t \in V \setminus \{s\}$ as $\text{dist}(t) = \infty$
+
+\State \textbf{3. Apply Dijkstra's Algorithm on} $G'$ to find the shortest path from $s$ to every vertex $t \neq s$
+
+\State \textbf{4.Get the Minimum Costs}:
+\State \quad After completing Dijkstra's algorithm, the distance $\text{dist}(t)$ for each vertex $t \neq s$ in $V$ represents the minimum cost $C(P) = \sum_{i = 0}^{k}w'(v'_i, v'_{i+1}) = \sum_{i = 0}^{k}F(v_i) + k$ of the path $s=v_0 \rightarrow v_1 \rightarrow \dots \rightarrow v_k = t \neq s$
+\end{algorithmic}
+
+\vspace{1cm}
+\textbf{Time Complexity:}
+\begin{itemize}
+    \item Graph Construction: $O(m)$
+    \item Dijkstra's Algorithm: By using a binary heap, the time complexity is $O((m + n) \log n)$
+    \item Overall Time Complexity: $O((m + n) \log n)$
+\end{itemize}
 \end{solution}

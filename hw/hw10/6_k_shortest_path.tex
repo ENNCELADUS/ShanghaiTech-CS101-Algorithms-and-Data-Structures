@@ -7,15 +7,72 @@ Consider a weighted directed graph $ G = (V, E) $ and source vertex $ s \in V $.
 \begin{parts}
 \part[3] Design an algorithm to solve this problem using the shortest-path algorithm. Which algorithm will you choose Explain why.
 
-\begin{solution} \\
-    \vspace{2in}
+\begin{solution}
+    \begin{algorithmic}
+        \State \textbf{1. Create a Layered Graph \( G' \)}
+        \For{each vertex \( v \in V \)}
+            \For{each layer \( i \in \{0, 1, \dots, k\} \)}
+                \State Create node \( v_i \)
+            \EndFor
+        \EndFor
 
+        \For{each edge \( (u, v) \in E \)}
+            \For{each layer \( i \in \{0, 1, \dots, k-1\} \)}
+                \State Add directed edge from \( u_i \) to \( v_{i+1} \) with weight equal to \( \text{weight}(u, v) \)
+            \EndFor
+        \EndFor
+
+        \State \textbf{2. Apply Bellman-Ford Algorithm on \( G' \)}
+        \State Initialize distance array \( \text{dist} \) for all nodes in \( G' \) to \( \infty \)
+        \State Set \( \text{dist}[s_0] \gets 0 \)
+
+        \For{ \( 1 \) to \( |V'| - 1 \) }
+            \For{each edge \( (u, v) \in E' \)}
+                \If{ \( \text{dist}[u] + \text{weight}(u, v) < \text{dist}[v] \) }
+                    \State \( \text{dist}[v] \gets \text{dist}[u] + \text{weight}(u, v) \)
+                \EndIf
+            \EndFor
+        \EndFor
+
+        \State \textbf{3. Determine Shortest Path Weights}
+        \For{each original vertex \( v \in V \)}
+            \State \( \text{shortest\_path\_weight}[v] \gets \min \{ \text{dist}[v_1], \text{dist}[v_2], \dots, \text{dist}[v_k] \} \)
+        \EndFor
+
+        \State \textbf{4. Output:} \( \text{shortest\_path\_weight}[v] \) for all \( v \in V \)
+    \end{algorithmic}
+
+
+\vspace{0.5cm}
+\textbf{Why Bellman-Ford?}
+\begin{itemize}
+    \item The Bellman-Ford algorithm can handle graphs with negative edge weights, as long as there are no negative cycles. Since the problem statement doesn't tell whether the graph has negative edges, this makes it more versatile than Dijkstra's algorithm.
+\end{itemize}
 \end{solution}
 
 \part[3] As the shortest path only uses at most $k$ edges, optimize your algorithm to $ O(|V| + k|E|) $ time.
 
-\begin{solution} \\
-    \vspace{2in}
+\begin{solution}
+
+\begin{algorithmic}
+
+\State \textbf{Initialize:}
+\For{each vertex \( v \in V \)}
+    \State \( \text{dist}[v] \gets \infty \)
+\EndFor
+\State \( \text{dist}[s] \gets 0 \)
+
+\For{iteration \( i = 1 \) to \( k \)}
+    \State Create a temporary distance array \( \text{temp\_dist} \) and copy \( \text{dist} \) to \( \text{temp\_dist} \)
+    \For{each edge \( (u, v) \in E \)}
+        \If{ \( \text{temp\_dist}[u] + \text{weight}(u, v) < \text{dist}[v] \) }
+            \State \( \text{dist}[v] \gets \text{temp\_dist}[u] + \text{weight}(u, v) \)
+        \EndIf
+    \EndFor
+\EndFor
+
+\State \textbf{Output:} \( \text{dist}[v] \) for all \( v \in V \)
+\end{algorithmic}   
 
 \end{solution}
 \end{parts}

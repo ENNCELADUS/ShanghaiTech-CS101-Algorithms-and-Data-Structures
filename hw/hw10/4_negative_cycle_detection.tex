@@ -32,19 +32,20 @@ bool DetectNegCycle_Floyd(const int graph[][V])
 
 \subpart [2] Consider the three loop lines in the Floyd-Warshall algorithm: lines $9, 10$, and $11$. Which pair(s) of these lines can be swapped without affecting the correctness of the algorithm? List all possible pairs of lines that can be swapped.
 
-\begin{solution} \\
-    \vspace{2in}
-
+\begin{solution}
+    \begin{center}
+        line 10 and 11.
+    \end{center}
 \end{solution}
 
 \subpart[4] Add some codes in the blank lines to detect whether there are negative cycles in the graph. (You may not use all blank lines, or you can add more lines.)
 
 \begin{solution}
 \begin{cpp}
-    _____________________________________
-    _____________________________________
-    _____________________________________
-    _____________________________________
+    for (int i = 0; i < V; ++i) {
+        if (dist [i][i] < 0)
+            return true;
+    }
 \end{cpp}
 \end{solution}
 \end{subparts}
@@ -85,10 +86,10 @@ Add some codes in the blank lines to detect whether there are negative cycles in
 
 \begin{solution}
 \begin{cpp}
-    _____________________________________
-    _____________________________________
-    _____________________________________
-    _____________________________________
+     for(const auto& e : Edge) {
+        if (dist[e.v] > dist[e.u] + e.w)
+            return true;
+    }
 \end{cpp}
 \end{solution}
 

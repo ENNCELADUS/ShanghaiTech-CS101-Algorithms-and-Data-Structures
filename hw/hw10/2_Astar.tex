@@ -51,7 +51,7 @@ The exploration order follows in their lexicographical order. (For example, $S \
 \begin{choices}
     \choice Admissible but not consistent
     \choice Consistent but not admissible
-    \choice Neither admissible nor consistent
+    \CorrectChoice Neither admissible nor consistent
 \end{choices}
 \part Logan decides to modify the heuristic.
 \begin{subparts}
@@ -60,13 +60,18 @@ The exploration order follows in their lexicographical order. (For example, $S \
     \textbf{Otherwise}, give out a contradiction that will lead admissibility or consistency to fail (in the form of `Admissibility/Consistency' and its corresponding inequality. \\
     e.g. If consistency fails on $A\to C$, write `Consistency, $h(C) + 8 < h(A)$', here $8$ corresponds to $w(A, C)$.).
 \begin{solution} \\
-    \vspace{2in}
-
+    No.\\
+    Consistency, $h(A) + 2 = 8 < h(S) = 10$
 \end{solution}
     \subpart[4] He finds that he can modify the heuristic of \textbf{only one node} to meet admissibility and consistency from the initial heuristic values in Table \ref{tab:heuristic}. Find the node and corresponding heuristic value for the chosen node. Justify your answer by stating the equalities obtained from admissibility and consistency.
 \begin{solution} \\
-    \vspace{2in}
-
+    Modify node $B$ with $h(B) = 7$.\\
+    Admissibility: $h(B) \leq d(B,T) = 7$\\
+    Consistency: 
+    $$h(B) \leq h(D) + w(B, D) = 5 + 2 = 7$$ 
+    and 
+    $$h(A) \leq d(A, B) + h(B) \Rightarrow h(B) \geq 7$$
+    So $h(B) = 7$.
 \end{solution}
 \end{subparts}
 

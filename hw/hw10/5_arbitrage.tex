@@ -21,8 +21,50 @@ To assist Flash, please provide your algorithm and analyze the time-cost of it. 
 
 \textbf{Hint:} $\log(xy) = \log(x) + \log(y)$.
 
-\begin{solution} \\
-    \vspace{2in}
+\begin{solution}
+
+\begin{algorithmic}
+    \State \textbf{1. Graph Construction:}
+    \State Create graph $G=(V,E)$ where $V$ is the set of currencies
+    \ForAll{currency pairs $(i,j)$}
+        \State Add edge $(i,j)$ with weight $w_{i,j} = \log(r_{i,j})$
+    \EndFor
+    
+    \State \textbf{2. Initialization:}
+    \State $\text{dist}[v] \gets -\infty$ for all $v \in V$
+    \State $\text{dist}[a] \gets 0$
+    \State $\text{pred}[v] \gets \text{null}$ for all $v \in V$
+    
+    \State \textbf{3. Bellman-Ford:}
+    \For{$i \gets 1$ to $|V|-1$}
+        \ForAll{edges $(u,v) \in E$}
+            \If{$\text{dist}[u] \neq -\infty$ and $\text{dist}[u] + w_{u,v} > \text{dist}[v]$}
+                \State $\text{dist}[v] \gets \text{dist}[u] + w_{u,v}$
+                \State $\text{pred}[v] \gets u$
+            \EndIf
+        \EndFor
+    \EndFor
+    
+    \State \textbf{4. Path Reconstruction:}
+    \State $\text{path} \gets \text{empty list}$
+    \State $\text{current} \gets b$
+    \While{$\text{current} \neq \text{null}$}
+        \State Insert current at the beginning of sequence.
+        \State $\text{current} \gets \text{predecessor in the optimal exchange path, i.e.,} \text{pred[current]}.$
+    \EndWhile
+    
+    \State \Return $(\exp(\text{dist}[b]), \text{path})$
+\end{algorithmic}
+
+\subsection*{Time Complexity Analysis}
+
+\begin{enumerate}
+    \item Graph Transformation: $O(n^2)$
+    \item Bellman-Ford: $O(n^3)$
+    \item Path Reconstruction: $O(n)$
+\end{enumerate}
+
+Overall Time Complexity: $O(n^3)$
 
 \end{solution}
 
@@ -34,6 +76,48 @@ For this part, please give your algorithm, analyze its time complexity, and brie
 \end{parts}
 
 \begin{solution} \\
-    \vspace{2in}
+\textbf{1. Construct a graph $G$, where:}
+\begin{itemize}
+    \item Each vertex $v_i$ represents a currency $i$
+    \item For each exchange rate $r_{i,j}$, create a directed edge $(i,j)$
+    \item Set $w(i,j) = -\log(r_{i,j})$
+\end{itemize}
 
+\textbf{2. Detech negative cycles:}
+\begin{itemize}
+    \item Apply Bellman-Ford algorithm from any vertex
+    \item If a negative cycle exists, arbitrage is possible. Otherwise, the market is arbitrage-free
+\end{itemize}
+
+\begin{algorithmic}[1]
+\Function{DetectArbitrage}{$r_{i,j}$ for $i,j \in \{1,\ldots,n\}$}
+    \State Create graph $G=(V,E)$ where $|V|=n$
+    \For{each pair $(i,j)$}
+        \State Add edge $(i,j)$ with weight $w(i,j) = -\log(r_{i,j})$
+    \EndFor
+    \State Run Bellman-Ford from vertex 1
+    \If{negative cycle detected}
+        \State \Return true \Comment{Arbitrage exists}
+    \EndIf
+    \State \Return false
+\EndFunction
+\end{algorithmic}
+
+\textbf{Correctness Proof:}\\
+    Arbitrage exists if there is a cycle of currencies $(i_1, i_2, \ldots, i_k, i_1)$ where:
+    \[ r_{i_1,i_2} \cdot r_{i_2,i_3} \cdot \ldots \cdot r_{i_k,i_1} > 1 \]
+    \[ \log(r_{i_1,i_2}) + \log(r_{i_2,i_3}) + \ldots + \log(r_{i_k,i_1}) > 0 \]
+    \[ -\log(r_{i_1,i_2}) - \log(r_{i_2,i_3}) - \ldots - \log(r_{i_k,i_1}) < 0 \]
+
+    So the left side represents the sum of edge weights in the graph, and a negative sum around a cycle indicates an arbitrage opportunity.\\
+    Since Bellman-Ford can detect exactly such negative cycles, so finding a negative cycle in our transformed graph is equivalent to there existing arbitrage.
+
+\newpage
+\textbf{Time Complexity:}
+\begin{itemize}
+    \item Creating edges: $O(n^2)$
+    \item Bellman-Ford Algorithm: $O(n^3)$
+    \item Negative Cycle Detection: $O(n^2)$
+\end{itemize}
+\textbf{Overall Complexity:$O(n^3)$}
 \end{solution}
