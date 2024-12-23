@@ -53,24 +53,43 @@ Given the scoring matrix and gap penalty, please come up with a dynamic programm
 \begin{parts}
 	\part[2] Define your subproblem for this question.
 	\begin{solution}
-            \vspace{1in}
+            Let $OPT(i, j)$ be the max score of aligning the first $i$ nucleotides of $Q$ and the first $j$ nucleotides of $S$.
         \end{solution}
 
 
 	\part[6] Give your Bellman equation to solve the subproblems. (Proof of correctness is not required)
 	\begin{solution}
-            \vspace{3in}
-        \end{solution}
+
+		\textbf{Base Cases}
+		\begin{itemize}
+			\item $OPT(i, 0) = i \cdot Penalty(-, *)$ for all $i \geq 0$
+			\item $OPT(0, j) = j \cdot Penalty(*, -)$ for all $j \geq 0$
+		\end{itemize}
+
+		\textbf{Bellman Equation}\\
+		For $i > 0$ and $j > 0$:
+		\[
+		OPT(i, j) = \max \begin{cases}
+			OPT(i-1, j-1) + Score(S_i, Q_j) & \text{(match or mismatch)} \\
+			OPT(i-1, j) + Penalty(S_i, -) & \text{(gap in Q)} \\
+			OPT(i, j-1) + Penalty(-, Q_j) & \text{(gap in S)}
+		\end{cases}
+		\]
+    \end{solution}
 
 
 	\part[1] What is the answer to this question in terms of the subproblems?
 	\begin{solution}
-            \vspace{0.7in}
-        \end{solution}
+		$OPT(m, n)$
+    \end{solution}
 
 
 	\part[1] What is the runtime complexity of your algorithm?
 	\begin{solution}
-            \vspace{0.7in}
-        \end{solution}
+		The time complexity is $\Theta(mn)$. 
+		
+		We fill a 2D table of size $(m+1) \times (n+1)$. 
+		For each cell, we perform a constant number of operations.
+		Therefore, the total number of operations is proportional to $mn$.
+	\end{solution}
 \end{parts}

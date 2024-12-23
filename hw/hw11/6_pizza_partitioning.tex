@@ -26,13 +26,17 @@ to find the maximum total tastiness Logan can guarantee herself via this selecti
     \part[2] As a kickoff, let $v(i, j)$ be the tastiness of the $j$ slices counter-clockwise from angle $\alpha_i$. Write the formula over $v(i, j)$. 
 
     \begin{solution}
-        \vspace{1in}
+        \[
+        v(i,j) \;=\; \sum_{k=0}^{\,j-1} t_{(\,i + k\,)\bmod (2n)}.
+        \]
     \end{solution}
 
     \part[2] Define your subproblem for this question.
 
     \begin{solution}
-        \vspace{1in}
+        Let $[L..R]$ represents a cyclic block of slices.
+        
+        Define $F(L,R,p)$ as the maximum total tastiness Logan can guarantee from $[L..R]$ if it's player $p$'s turn, where $p = 0$: Logan's turn, $p = 1$: Joel's turn
     \end{solution}
 
     \bonuspart[4] Give your Bellman equation to solve the subproblems. (Proof of correctness is not required) 

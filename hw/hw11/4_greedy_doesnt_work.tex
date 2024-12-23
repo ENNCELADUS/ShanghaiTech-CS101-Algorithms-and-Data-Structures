@@ -6,14 +6,63 @@ Tom and Jerry are playing an interesting game, where there are $n$ cards in a li
 \part[3] Tom decides to use a greedy strategy: ``On my turn, I will take the larger of the two cards available to me." Show a small counterexample ($n\leq 5$) that Tom will lose if he plays this greedy strategy. Assuming Tom goes first and Jerry plays optimally. Tom could have won if he also played optimally.
 
 \begin{solution}
-    \vspace{1in}
+
+    Counterexample: $[2, 5, 1, 1]$.
+    Tom will get $2 + 1 = 3$, while Jerry will get $5 + 1 = 6$.
+    So Tom will lose if he plays the greedy strategy.
     
 \end{solution}
 
 \part[7] Jerry decides to use dynamic programming to find an algorithm to maximize his score, assuming he is playing against Tom and Tom is using the greedy strategy from part (a). Help Jerry to develop the dynamic programming solution. The solution you proposed should not worse than $O(n^2)$ in time complexity.
 
 \begin{solution}
-    \vspace{3.5in}
-    
+
+\textbf{Main Idea}
+
+Define $\text{dp}(i,j)$ as the maximum sum of card values Jerry can collect if it is Jerry's turn to move on the sub-array $A[i \dots j]$.
+
+\textbf{Bellman Equations}
+\begin{align*}
+    \text{dp}(i,j) &= 0, \quad \text{if } i > j \\
+    \text{dp}(i,i) &= A[i] \\
+    \text{dp}(i,j) &= \max \begin{cases}
+        A[i] + \begin{cases}
+            \text{dp}(i+2, j), & \text{if } A[i+1] \ge A[j] \\
+            \text{dp}(i+1, j-1), & \text{if } A[i+1] < A[j]
+        \end{cases} \\[10pt]
+        A[j] + \begin{cases}
+            \text{dp}(i+1, j-1), & \text{if } A[i] \ge A[j-1] \\
+            \text{dp}(i, j-2), & \text{if } A[i] < A[j-1]
+        \end{cases}
+    \end{cases}
+\end{align*}
+
+\textbf{Final Answer}
+\[
+\text{dp}(0, n-1)
+\]
+
+\textbf{Proof of Correctness}
+
+\textbf{Case 1: Jerry picks $A[i]$ (left end)}
+\begin{itemize}
+    \item Jerry gets $A[i]$.
+    \item Tom picks next. If $A[i+1] \ge A[j]$, Tom picks $A[i+1]$, leaving $\text{dp}(i+2,j)$ for Jerry's next turn.
+    \item If $A[i+1] < A[j]$, Tom picks $A[j]$, leaving $\text{dp}(i+1,j-1)$ for Jerry.
+\end{itemize}
+
+\textbf{Case 2: Jerry picks $A[j]$ (right end)}
+\begin{itemize}
+    \item Jerry gets $A[j]$.
+    \item If $A[i] \ge A[j-1]$, Tom picks $A[i]$, leaving $\text{dp}(i+1,j-1)$ for Jerry.
+    \item If $A[i] < A[j-1]$, Tom picks $A[j-1]$, leaving $\text{dp}(i,j-2)$ for Jerry.
+\end{itemize}
+
+By the induction hypothesis, all subproblems ($\text{dp}(i+2,j)$, $\text{dp}(i+1,j-1)$, $\text{dp}(i,j-2)$) are correctly solved.
+Therefore, taking the maximum of these cases gives the optimal solution for $\text{dp}(i,j)$.
+
+\textbf{Running-Time Analysis}
+
+Number of subproblems: $\Theta(n^2)$, time cost per subproblem: $O(1)$. So the total running time is $\Theta(n^2)$
 \end{solution}
 \end{parts}

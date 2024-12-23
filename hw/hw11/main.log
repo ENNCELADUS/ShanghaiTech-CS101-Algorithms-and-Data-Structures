@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.29)  16 DEC 2024 17:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.29)  22 DEC 2024 23:38
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -490,6 +490,17 @@ Package: subfigure 2002/07/30 v2.1.4 subfigure package
 (D:\LaTeX\tex/latex/subfigure\subfigure.cfg)
 \subfig@top=\skip87
 \subfig@bottom=\skip88
+) (D:\LaTeX\tex/latex/amscls\amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks49
+\thm@bodyfont=\toks50
+\thm@headfont=\toks51
+\thm@notefont=\toks52
+\thm@headpunct=\toks53
+\thm@preskip=\skip89
+\thm@postskip=\skip90
+\thm@headsep=\skip91
+\dth@everypar=\toks54
 ) (D:\LaTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (D:\LaTeX\tex/generic/pgf/frontendlayer/tikz/libraries/graphs\tikzlibrarygraphs.code.tex
@@ -505,7 +516,7 @@ File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (D:\LaTeX\tex/latex/listings\listings.sty
 \lst@mode=\count355
 \lst@gtempboxa=\box70
-\lst@token=\toks49
+\lst@token=\toks55
 \lst@length=\count356
 \lst@currlwidth=\dimen295
 \lst@column=\count357
@@ -539,20 +550,20 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 ) (main.aux (0_instruction.aux) (1_example.aux) (2_coins_changing.aux) (3_happiness.aux) (4_greedy_doesnt_work.aux) (5_dna.aux) (6_pizza_partitioning.aux))
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 97.
-LaTeX Font Info:    ... okay on input line 97.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 97.
-LaTeX Font Info:    ... okay on input line 97.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 97.
-LaTeX Font Info:    ... okay on input line 97.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 97.
-LaTeX Font Info:    ... okay on input line 97.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 97.
-LaTeX Font Info:    ... okay on input line 97.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 97.
-LaTeX Font Info:    ... okay on input line 97.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 97.
-LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
  (D:\LaTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count364
@@ -560,12 +571,12 @@ LaTeX Font Info:    ... okay on input line 97.
 \scratchbox=\box73
 \nofMPsegments=\count365
 \nofMParguments=\count366
-\everyMPshowfont=\toks50
+\everyMPshowfont=\toks56
 \MPscratchCnt=\count367
 \MPscratchDim=\dimen300
 \MPnumerator=\count368
 \makeMPintoPDFobject=\count369
-\everyMPtoPDFconversion=\toks51
+\everyMPtoPDFconversion=\toks57
 ) (D:\LaTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -573,11 +584,11 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 \c@lstlisting=\count370
-LaTeX Font Info:    Trying to load font information for U+msa on input line 99.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 100.
  (D:\LaTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 99.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 100.
  (D:\LaTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
@@ -597,51 +608,48 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ]
 \openout2 = `2_coins_changing.aux'.
 
- (2_coins_changing.tex) [4
+ (2_coins_changing.tex [4
 
 
 
-]
+]) [5]
 \openout2 = `3_happiness.aux'.
 
- (3_happiness.tex) [5
+ (3_happiness.tex) [6
 
 
 
 ]
 \openout2 = `4_greedy_doesnt_work.aux'.
 
- (4_greedy_doesnt_work.tex) [6
-
-
-
-]
-\openout2 = `5_dna.aux'.
-
- (5_dna.tex [7
+ (4_greedy_doesnt_work.tex [7
 
 
 
 ]) [8]
+\openout2 = `5_dna.aux'.
+
+ (5_dna.tex [9
+
+
+
+]) [10]
 \openout2 = `6_pizza_partitioning.aux'.
 
  (6_pizza_partitioning.tex
-<p6.png, id=44, 1442.38875pt x 473.97075pt>
+<p6.png, id=50, 1442.38875pt x 473.97075pt>
 File: p6.png Graphic file (type png)
 <use p6.png>
 Package pdftex.def Info: p6.png  used on input line 22.
 (pdftex.def)             Requested size: 469.755pt x 154.35687pt.
- [9
+ [11
 
 
 
- <./p6.png>] [10]) [11]
+ <./p6.png>] [12]) [13]
 This exam contains 6 questions with 11 parts, 0 subparts, and 0 subsubparts.
 This exam has a total of 42 points.
 This exam has a total of 8 bonus points.
-
-Class exam Warning: Point totals have changed. Rerun to get point totals right.
-
 (main.aux (0_instruction.aux) (1_example.aux) (2_coins_changing.aux) (3_happiness.aux) (4_greedy_doesnt_work.aux) (5_dna.aux) (6_pizza_partitioning.aux))
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -653,17 +661,17 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 18025 strings out of 474486
- 351652 string characters out of 5760639
- 1939542 words of memory out of 5000000
- 39965 multiletter control sequences out of 15000+600000
+ 18113 strings out of 474486
+ 352916 string characters out of 5760639
+ 1940542 words of memory out of 5000000
+ 40049 multiletter control sequences out of 15000+600000
  566338 words of font info for 67 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,10n,87p,985b,567s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,23n,87p,985b,602s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\21623\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><D:/LaTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on main.pdf (11 pages, 328779 bytes).
+Output written on main.pdf (13 pages, 345535 bytes).
 PDF statistics:
- 115 PDF objects out of 1000 (max. 8388607)
+ 122 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  18 words of extra memory for PDF output out of 10000 (max. 10000000)
 

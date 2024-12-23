@@ -11,6 +11,33 @@ Since potion masters don't dabble with Muggle technology, please help him design
 \textbf{Hints: } \textit{Still consider the backpack problem! What should you design the Bellman equation with limitation?}
 
 \begin{solution}
-    \vspace{5in}
-    
+
+    \textbf{Main Idea}
+
+    Define $\text{dp}(i,w)$ as the maximum total happiness achievable up to (and including) month $i$ if we have spent exactly $w$ Galleons in total by the end of month $i$.
+
+    \textbf{Bellman Equations}
+    \begin{align*}
+        \text{dp}(0,0) &= 0 \\
+        \text{dp}(0,w) &= -\infty, \quad \forall w > 0 \\
+        \text{dp}(i, w) &= \max\{\text{dp}(i-1, w), \text{dp}(i-1, w - c_i) + h_i\} \quad \text{if } w \geq c_i \text{ and } w \leq ix
+    \end{align*}
+
+    \textbf{Final Answer}
+    \[
+    \max_{0 \,\le\, w \,\le\, x\,(m-1)} \text{dp}(m, w).
+    \]
+
+    \textbf{Proof of Correctness}
+
+    To compute $\text{dp}(i,w)$, we consider skipping or buying item $i$. If skipping, we inherit the best from $\text{dp}(i-1,w)$. If buying, we come from $\text{dp}(i-1,w-c_i)$ plus $h_i$, provided the new total spent $w$ does not exceed $(i-1)\times x$.
+    By the induction hypothesis, $\text{dp}(i-1,\cdot)$ is optimal. Thus $\text{dp}(i,\cdot)$ remains optimal.
+
+    \textbf{Running-Time Analysis}
+
+    We have $m+1$ rows and up to $x\,(m-1)+1$ columns.
+    Therefore, there are $\Theta(m \cdot (x\,m)) = \Theta(m^2\,x)$ states.
+    Each state takes $O(1)$ time.
+    Hence, the total time is $\Theta\bigl(m^2 \, x\bigr)$.
+   
 \end{solution}

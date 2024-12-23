@@ -1,3 +1,4 @@
+
 \titledquestion{Odd number of coins changing}[8]
 
 Given n coin denominations $\{c_1,c_2,\cdots,c_n\}$ and a target value $V$, you are going to make change for $V$. However, only odd number of coins is allowed.
@@ -12,7 +13,54 @@ Please design a \textbf{dynamic programming} algorithm that find the fewest odd 
 \end{center}
 
 \begin{solution}
-    \vspace{6in}
+    
+\textbf{Main Idea}
+
+Define subproblems as follows:
+\begin{itemize}
+    \item $F(v)$ = fewest odd number of coins to make change for $v$.
+    \item $G(v)$ = fewest even number of coins to make change for $v$.
+    
+\end{itemize}
+
+\textbf{Bellman Equations}
+
+\begin{align*}
+    F(v) &= \min_{1 \le i \le n} \{\,G(v - c_i) + 1\}\\
+    G(v) &= \min_{1 \le i \le n} \{\,F(v - c_i) + 1\}\\
+    F(0) &= \infty\\
+    G(0) &= 0\\
+    F(v), G(v) &= \infty \quad \text{for all } v < 0
+\end{align*}
+\textbf{Brief Explanation}
+\begin{itemize}
+    \item To get an odd total of coins for $v$, we add 1 coin to an even total for $v - c_i$.
+    \item To get an even total of coins for $v$, we add 1 coin to an odd total for $v - c_i$.
+\end{itemize}
+
+\textbf{Final Answer:} $F(v)$
+
+\newpage
+\textbf{Proof of Correctness}
+
+\begin{proof}
+
+\textbf{Base case:} For $v = 0$, $F(0) = \infty$, $G(0) = 0$
+
+\textbf{Inductive step:} Assume that for all $k < v$, $F(k)$ and $G(k)$ are correct.
+
+For $F(v)$, to make an odd number of coins for $v$, we need an even number for $v - c_i$ plus one more coin.
+Since by the inductive hypothesis, all $G(v - c_i)$ are correct, thus taking the minimum ensures we find the smallest odd number of coins.
+
+Similarly for $G(v)$, we need an odd number of coins for $v - c_i$ plus one more coin.
+
+Therefore, by induction, $F(v)$ and $G(v)$ are correct for all $v$ from 0 to $V$.
+\end{proof}
+\textbf{Running-Time Analysis}
+
+Each of the two DP arrays has $V+1$ entries, and each entry requires an $O(n)$ update.
+Therefore, the total time complexity is: \(\Theta\bigl((V + 1) \times n\bigr) \;=\; \Theta(nV).\)
+
     
 \end{solution}
 
