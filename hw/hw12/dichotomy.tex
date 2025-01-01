@@ -1,0 +1,120 @@
+\titledquestion{Dichotomy}
+
+$\sat{3}$ is a well-known $\complete{\NP}$ problem and it has many variants. A kind of dichotomy theorems exists because the complexity problems are mostly either in $\P$ or is $\complete{\NP}$. Schaefer's dichotomy theorem shows that a large set of $\SAT$-like problems are $\complete{\NP}$, while only $6$ kinds of problems can be solved in polynomial time.
+
+First of all we should claim some notations of $\SAT$(the Boolean satisfiability problem). Given a variable set $U = \{u_1,u_2,\cdots,u_n\}$, a \textbf{boolean formula} is defined as the combination of unary/binary operators $\vee$(OR), $\wedge$(AND), $\neg$(NOT) and the variables in the variable set $U$. Given a boolean formula $\phi$, if there exists a variable combination that makes $\phi$ true, then $\phi$ is satisfiable, otherwise $\phi$ is unsatisfiable.
+
+A \textbf{SAT formula} is a logical formula in conjunctive normal form (CNF) Specifically, a \textbf{3-SAT formula} $\phi$ is a conjunction (AND) of clauses $C_1, C_2, \ldots, C_m$, and each clause $C_i$ is a disjunction (OR) of three literals (variables or their negations) from $X \cup \{\neg x_1, \neg x_2, \ldots, \neg x_n\}$. We will give out the initial $\complete{\NP}$ problem: $\sat{3}$.
+
+$\sat{3}$: Given a set of Boolean variables $X = \{x_1, x_2, \ldots, x_n\}$ and a \textbf{3-SAT formula} $\phi$ on $X$, determine whether there exists at least one truth assignment $\tau$ that makes the formula $\phi$ evaluate to true. The yes-instance of $\sat{3}$ is:
+\begin{equation*}
+\mathsf{3\text{-}SAT} = 
+\left\{\langle{\phi\rangle} \middle| 
+\begin{aligned}
+& \phi \text{ is a 3-SAT formula with variables } X = {x_1, x_2, \ldots, x_n}\\
+&\text{and clauses } C_1, C_2, \ldots, C_m \text{ such that there exists} \text{ a truth } \\
+& \text{assignment }\tau: X \rightarrow \{\text{true}, \text{false}\}\text{ such that } \tau(\phi) = \text{true}.
+\end{aligned}
+\right\}
+\end{equation*}
+In this problem, you are supposed to give out a reduction from the following problem to those problems in $\complete{\NP}$ if it is in $\complete{\NP}$, otherwise give out a polynomial time algorithm to solve it. Moreover, you are required to give out the yes-instances of those problems if they are in $\complete{\NP}$.
+\begin{parts}
+    \part[5] \textsf{Horn-SAT}: Given a set of Boolean variables $X = \{x_1, x_2, \ldots, x_n\}$ and a \textbf{Horn-formula} $\phi$ on $X$, determine whether there exists at least one truth assignment $\tau$ that makes the formula $\phi$ evaluate to true. A \textbf{Horn-formula} may contain many \textbf{Horn-clause}s.
+    A \textbf{Horn-clause} is either a single literal (a positive or negative variable) or a disjunction of at most one positive literal and one or more negative literals. %In other words, Horn clauses are either unit clauses (single literals) or implications of the form $(A \rightarrow B_1 \land B_2 \land \ldots \land B_k)$, where $A$ is a positive literal and $B_1, B_2, \ldots, B_k$ are negative literals.
+
+\begin{solution}
+
+\textsf{Horn-SAT} is in $\mathcal{P}$.
+
+\textbf{Polynomial-Time Algorithm:} 
+\textsf{Horn-SAT} can be solved in linear time as follows:
+
+\begin{enumerate}
+    \item Assign all variables to \texttt{false}.
+    \item Identify all unit clauses (clauses with a single positive literal). Then, assign the corresponding variables to \texttt{true}.
+    \item For each Horn clause, if all negative literals are assigned \texttt{false} and the positive literal is unassigned, assign the positive literal to \texttt{true}.
+        
+    \item Repeat steps 2 and 3 until no more assignments can be made.
+\end{enumerate}
+
+\textbf{Time Complexity:} $O(n + m)$, where $n$ is the number of variables and $m$ is the total length of all clauses.
+
+\end{solution}
+\newpage
+    \part[5]
+    $\sat{4}$: Given a set of Boolean variables $X = \{x_1, x_2, \ldots, x_n\}$ and a \textbf{4-SAT formula}(a conjunction of clauses where each clause $C_i$ is a disjunction of $4$ literals) $\phi$ on $X$, determine whether there exists at least one truth assignment $\tau$ that makes the formula $\phi$ evaluate to true.
+\begin{solution}
+
+\textsf{4-SAT} is $\complete{\NP}$.
+
+\textbf{Prove that \textsf{4-SAT} is in $\NP$:}
+\begin{enumerate}
+\item \textbf{Certificate:} A truth assignment $\tau: X \rightarrow {\text{true}, \text{false}}$.
+\item \textbf{Certifier:} Given $\tau$, evaluate each of the $m$ clauses in $\phi$ to check if at least one literal in each clause is satisfied. This can be done in $O(m \times 4)$ time, which is polynomial in the size of the input.
+\end{enumerate}
+
+We choose the standard $\mathsf{3\text{-}SAT}$ problem, which is $\complete{\NP}$, to reduce from.
+
+\textbf{Polynomial-Time Reduction:}
+Given an instance $\langle \phi' \rangle$ of $\mathsf{3\text{-}SAT}$, where $\phi'$ is a 3-CNF formula, we construct an instance $\langle \phi \rangle$ of \textsf{4-SAT} as follows:
+\begin{enumerate}
+\item For each clause $C_i$ in $\phi'$ that has exactly 3 literals, append a dummy literal $y$ (a new variable not appearing elsewhere) to form a 4-literal clause $C_i' = C_i \vee y$.
+\item If necessary, introduce a single dummy clause $(y \vee \neg y \vee \neg y \vee \neg y)$ to ensure that the dummy variable $y$ does not affect the satisfiability of $\phi$.
+\item The resulting formula $\phi$ is the conjunction of all such modified clauses.
+\end{enumerate}
+
+\textbf{Prove the correctness of the reduction:}
+\begin{enumerate}
+\item \textbf{$\Rightarrow$'':} If $\phi'$ is satisfiable, then there exists a truth assignment $\tau$ that satisfies all clauses in $\phi'$. Assign $y = \text{false}$. Then, each modified clause $C_i' = C_i \vee y$ is satisfied because $C_i$ is satisfied by $\tau$. The dummy clause $(y \vee \neg y \vee \neg y \vee \neg y)$ is also satisfied since $y = \text{false}$ makes $\neg y = \text{true}$.     \item \textbf{$\Leftarrow$'':} If $\phi$ is satisfiable, then the assignment satisfies all clauses in $\phi$, including the dummy clauses involving $y$. Since the dummy clauses are constructed such that $y$ can be either \texttt{true} or \texttt{false} without affecting the satisfiability of the original clauses, the original assignment to the variables in $\phi'$ satisfies all clauses in $\phi'$.
+\end{enumerate}
+
+\textbf{Yes-Instances:} A \textsf{4-SAT} instance $\phi$ is a yes-instance if there exists a truth assignment $\tau$ such that all 4-literal clauses in $\phi$ are satisfied.
+
+\end{solution}
+    \part[5]
+    $\sat{(3,3)}$: Given a set of Boolean variables $X = \{x_1, x_2, \ldots, x_n\}$ and a \textbf{3-SAT formula} $\phi$ on $X$, where \textbf{each variable appears at most three times}, determine whether there exists at least one truth assignment $\tau$ that makes the formula $\phi$ evaluate to true.\\
+    \textbf{Hint:} Consider how $a\Leftrightarrow b$ can be transformed into CNF. 
+
+\begin{solution}
+
+\textsf{(3,3)-SAT} is $\complete{\NP}$.
+
+\textbf{Prove that \textsf{(3,3)-SAT} is in $\NP$:}
+\begin{enumerate}
+\item \textbf{Certificate:} A truth assignment $\tau: X \rightarrow {\text{true}, \text{false}}$.
+\item \textbf{Certifier:} Given $\tau$, evaluate each of the $m$ clauses in $\phi$ to check if at least one literal in each clause is satisfied. This can be done in $O(m \times 3)$ time, which is polynomial in the size of the input.
+\end{enumerate}
+
+We choose the standard $\mathsf{3\text{-}SAT}$ problem, which is known to be $\complete{\NP}$ to reduce from.
+
+\textbf{Polynomial-Time Reduction:}
+Given an instance $\langle \phi' \rangle$ of $\mathsf{3\text{-}SAT}$, we transform it into an equivalent \textsf{(3,3)-SAT} instance $\langle \phi \rangle$ as follows:
+\begin{enumerate}
+\item \textbf{Variable Splitting:} For any variable $x$ appearing more than three times in $\phi'$, introduce new variables $x_1, x_2, \ldots, x_{d-2}$.
+\item \textbf{Equivalence Enforcement:} For each new variable $x_i$, add clauses $(x \vee \neg x_i) \wedge (\neg x \vee x_i)$.
+\item \textbf{Clause Replacement:} Replace occurrences of $x$ beyond the third with corresponding new variables $x_i$.
+\item \textbf{Repeat:} Continue until no variable appears more than three times in $\phi$.
+\end{enumerate}
+
+
+\textbf{Prove the correctness of the reduction:}
+\begin{enumerate}
+\item \textbf{Preservation of Satisfiability:}
+\begin{itemize}
+\item If $\phi'$ is satisfiable, the assignment extends to $\phi$ by setting $x_i = x$.
+\item If $\phi$ is satisfiable, the assignment to original variables satisfies $\phi'$.
+\end{itemize}
+\item \textbf{Bound on Variable Occurrences:}
+\begin{itemize}
+\item Original variables appear at most three times in $\phi$.
+\item New variables appear exactly three times: twice in equivalence clauses, once in main clauses.
+\end{itemize}
+\end{enumerate}
+
+
+\textbf{Yes-Instances:} A \textsf{(3,3)-SAT} instance $\phi$ is a yes-instance if there exists a truth assignment $\tau$ such that all 3-literal clauses in $\phi$ are satisfied, and each variable appears at most three times.
+
+ \end{solution}
+
+
+\end{parts}

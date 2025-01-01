@@ -1,0 +1,50 @@
+\titledquestion{\textsc{Hamiltonian-Cycle} Problem}[9]
+Show that the \textsc{Hamiltonian-Cycle} problem on the \textbf{undirected graph} is NP-complete. The \textsc{Hamiltonian-Cycle} problem is determining whether the graph $G$ contains a cycle that visits every vertex in $G$ exactly once. 
+
+\textbf{Hint: } You can reduce this problem from the \textsc{D-Hamiltonian-Cycle} problem which determines whether there exists the Hamiltonian cycle on \textbf{the directed graph}.
+
+
+\begin{solution}
+\begin{enumerate}
+\item \textbf{Prove that \textsc{Hamiltonian-Cycle} is in $\NP$:}
+\begin{itemize}
+\item \textbf{Certificate:} A sequence of vertices $(v_1, v_2, \dots, v_n)$ where each $v_i$ is a distinct vertex in $G$.
+\item \textbf{Certifier:} 
+\begin{enumerate}
+\item The sequence contains each vertex exactly once.
+\item For each consecutive pair $(v_i, v_{i+1})$, an edge exists between $v_i$ and $v_{i+1}$ in $G$.
+\item An edge exists between $v_n$ and $v_1$.
+\end{enumerate}
+\end{itemize}
+
+
+\item 
+We choose the \textsc{Directed Hamiltonian-Cycle}, which is $\NP$-complete, to reduce from.
+
+\item \textbf{Polynomial-time Reduction}:
+Given a directed graph $G = (V, E)$, construct an undirected graph $G' = (V', E')$:
+\begin{itemize}
+    \item $V' = V$
+    \item For each directed edge $(u, v) \in E$, add an undirected edge $\{u, v\}$ to $E'$.
+    \item For every vertex $v \in V$, add a self-loop $\{v, v\}$ in $E'$.
+\end{itemize}
+
+\item \textbf{Prove the correctness of the reduction:}
+\begin{enumerate}
+    \item \textbf{($\Rightarrow$) If $G$ has a \textsc{D-Hamiltonian-Cycle}, then $G'$ has a \textsc{Hamiltonian-Cycle}:}
+    A directed Hamiltonian cycle in $G$ directly corresponds to an undirected Hamiltonian cycle in $G'$.
+
+    \item \textbf{($\Leftarrow$) If $G'$ has a \textsc{Hamiltonian-Cycle}, then $G$ has a \textsc{D-Hamiltonian-Cycle}:}
+    An undirected Hamiltonian cycle $C' = (v_1, v_2, \dots, v_n, v_1)$ in $G'$ implies:
+    \begin{itemize}
+        \item Each consecutive pair $(v_i, v_{i+1})$ corresponds to a directed edge $(v_i, v_{i+1})$ in $G$.
+        \item Self-loops are not used in $C'$ as each vertex appears only once.
+    \end{itemize}
+    Thus, $(v_1, v_2, \dots, v_n, v_1)$ forms a directed Hamiltonian cycle in $G$.
+\end{enumerate}
+
+\end{enumerate}
+
+Since \textsc{Hamiltonian-Cycle} is in $\NP$ and we have provided a polynomial-time reduction, it is $\NP$-complete.
+\end{solution}
+
