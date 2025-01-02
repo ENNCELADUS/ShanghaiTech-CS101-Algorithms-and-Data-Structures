@@ -1,123 +1,151 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Disjoint Set
-struct DSU
+struct GraphEdge
 {
-    int n;
-    vector<int> parent, rank_;
-
-    DSU(int n) : n(n), parent(n + 1), rank_(n + 1, 0)
-    {
-        for (int i = 1; i <= n; i++)
-        {
-            parent[i] = i;
-        }
-    }
-    int findp(int v)
-    {
-        if (parent[v] == v)
-            return v;
-        parent[v] = findp(parent[v]);
-        return parent[v];
-    }
-    bool unite(int a, int b)
-    {
-        a = findp(a);
-        b = findp(b);
-        if (a == b)
-            return false;
-        if (rank_[a] < rank_[b])
-            swap(a, b);
-        parent[b] = a;
-        if (rank_[a] == rank_[b])
-            rank_[a]++;
-        return true;
-    }
+    int start, end, weight, isSpecial;
 };
-
-struct Edge
-{
-    int u, v;
-    int w;
-    int s; // 0 or 1 (non-special / special)
-};
-
-int n, m, K;
-vector<Edge> edges;
-
-pair<int, long long> getMSTinfo(int p)
-{
-    vector<array<long long, 5>> temp;
-    temp.reserve(m);
-    for (auto &e : edges)
-    {
-        long long costPrime = (long long)e.w + (long long)p * e.s;
-        temp.push_back({costPrime, e.u, e.v, e.w, e.s});
-    }
-    sort(temp.begin(), temp.end(), [](auto &a, auto &b)
-         { return a[0] < b[0]; });
-
-    DSU dsu(n);
-    int edgesUsed = 0;
-    int specialCount = 0;
-    long long sumWeights = 0LL;
-
-    for (auto &info : temp)
-    {
-        int u = (int)info[1], v = (int)info[2];
-        int wOriginal = (int)info[3];
-        int s = (int)info[4];
-        if (dsu.unite(u, v))
-        {
-            edgesUsed++;
-            sumWeights += wOriginal;
-            if (s == 1)
-                specialCount++;
-            if (edgesUsed == n - 1)
-                break;
-        }
-    }
-    return make_pair(specialCount, sumWeights);
-}
 
 int main()
 {
-    scanf("%d %d %d", &n, &m, &K);
-    edges.resize(m);
-    for (int i = 0; i < m; i++)
+    int numVertices, numEdges, k;
+    scanf("%d %d %d", &numVertices, &numEdges, &k);
+    int needNonSpecial = (numVertices - 1) - k;
+
+    vector<GraphEdge> edges(numEdges);
+    for (auto &edge : edges)
     {
-        scanf("%d %d %d %d", &edges[i].u, &edges[i].v, &edges[i].w, &edges[i].s);
+        scanf("%d %d %d %d", &edge.start, &edge.end, &edge.weight, &edge.isSpecial);
     }
 
-    const int MAXP = 10001;
-    int low = -MAXP, high = MAXP;
-
-    long long bestAnswer = -1;
-
-    while (low <= high)
+    // Lambda for finding the root in Union-Find
+    auto findRoot = [&](int x, vector<int> &parent) -> int
     {
-        int mid = (low + high) / 2;
-        auto [spCount, sumW] = getMSTinfo(mid);
-
-        if (spCount < K)
+        while (parent[x] != x)
         {
-            high = mid - 1;
+            parent[x] = parent[parent[x]];
+            x = parent[x];
         }
-        else if (spCount > K)
+        return x;
+    };
+
+    // Binary search to find the optimal value
+    long long leftVal = -1e6, rightVal = 1e6;
+    long long bestVal = 0;
+    bool feasible = false;
+
+    while (leftVal <= rightVal)
+    {
+        long long midVal = leftVal + (rightVal - leftVal) / 2;
+
+        // Adjust weights for non-special edges
+        vector<GraphEdge> tempEdges = edges;
+        for (auto &edge : tempEdges)
         {
-            low = mid + 1;
+            if (edge.isSpecial == 0)
+            {
+                edge.weight += midVal;
+            }
+        }
+
+        // Sort edges by weight and then by isSpecial
+        sort(tempEdges.begin(), tempEdges.end(), [&](const GraphEdge &a, const GraphEdge &b) -> bool
+             {
+            if (a.weight != b.weight)
+                return a.weight < b.weight;
+            return a.isSpecial < b.isSpecial; });
+
+        // Initialize Union-Find structure
+        vector<int> parent(numVertices + 1);
+        for (int i = 1; i <= numVertices; ++i)
+        {
+            parent[i] = i;
+        }
+
+        int usedEdges = 0, nonSpecialCount = 0;
+        long long totalCost = 0;
+
+        for (const auto &edge : tempEdges)
+        {
+            int root1 = findRoot(edge.start, parent);
+            int root2 = findRoot(edge.end, parent);
+
+            if (root1 != root2)
+            {
+                parent[root1] = root2;
+                usedEdges++;
+                totalCost += edge.weight;
+                if (edge.isSpecial == 0)
+                {
+                    nonSpecialCount++;
+                }
+                if (usedEdges == numVertices - 1)
+                    break;
+            }
+        }
+
+        if (usedEdges == numVertices - 1 && nonSpecialCount >= needNonSpecial)
+        {
+            feasible = true;
+            bestVal = midVal;
+            leftVal = midVal + 1;
         }
         else
         {
-            if (bestAnswer < 0 || sumW < bestAnswer)
-            {
-                bestAnswer = sumW;
-            }
-            high = mid - 1;
+            rightVal = midVal - 1;
         }
     }
 
-    cout << bestAnswer << endl;
+    if (feasible)
+    {
+        // Recompute with the bestVal to get the final cost
+        vector<GraphEdge> finalEdges = edges;
+        for (auto &edge : finalEdges)
+        {
+            if (edge.isSpecial == 0)
+            {
+                edge.weight += bestVal;
+            }
+        }
+
+        sort(finalEdges.begin(), finalEdges.end(), [&](const GraphEdge &a, const GraphEdge &b) -> bool
+             {
+            if (a.weight != b.weight)
+                return a.weight < b.weight;
+            return a.isSpecial < b.isSpecial; });
+
+        // Initialize Union-Find structure
+        vector<int> parent(numVertices + 1);
+        for (int i = 1; i <= numVertices; ++i)
+        {
+            parent[i] = i;
+        }
+
+        int usedEdgesFinal = 0, nonSpecialCountFinal = 0;
+        long long totalCostFinal = 0;
+
+        for (const auto &edge : finalEdges)
+        {
+            int root1 = findRoot(edge.start, parent);
+            int root2 = findRoot(edge.end, parent);
+
+            if (root1 != root2)
+            {
+                parent[root1] = root2;
+                usedEdgesFinal++;
+                totalCostFinal += edge.weight;
+                if (edge.isSpecial == 0)
+                {
+                    nonSpecialCountFinal++;
+                }
+                if (usedEdgesFinal == numVertices - 1)
+                    break;
+            }
+        }
+
+        long long result = totalCostFinal - static_cast<long long>(needNonSpecial) * bestVal;
+        cout << result << endl;
+    }
+
     return 0;
 }
