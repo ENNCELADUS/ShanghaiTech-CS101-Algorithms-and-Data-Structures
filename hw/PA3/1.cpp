@@ -6,6 +6,24 @@ struct GraphEdge
     int start, end, weight, isSpecial;
 };
 
+int findRoot(int x, vector<int> &parent)
+{
+    while (parent[x] != x)
+    {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+    }
+    return x;
+}
+
+// Comparator for sorting edges
+bool edgeComparator(const GraphEdge &a, const GraphEdge &b)
+{
+    if (a.weight != b.weight)
+        return a.weight < b.weight;
+    return a.isSpecial < b.isSpecial;
+}
+
 int main()
 {
     int numVertices, numEdges, k;
@@ -18,44 +36,30 @@ int main()
         scanf("%d %d %d %d", &edge.start, &edge.end, &edge.weight, &edge.isSpecial);
     }
 
-    // Lambda for finding the root in Union-Find
-    auto findRoot = [&](int x, vector<int> &parent) -> int
-    {
-        while (parent[x] != x)
-        {
-            parent[x] = parent[parent[x]];
-            x = parent[x];
-        }
-        return x;
-    };
-
     // Binary search to find the optimal value
-    long long leftVal = -1e6, rightVal = 1e6;
+    long long leftVal = -1e4, rightVal = 1e4;
     long long bestVal = 0;
     bool feasible = false;
+
+    vector<GraphEdge> tempEdges(numEdges);
 
     while (leftVal <= rightVal)
     {
         long long midVal = leftVal + (rightVal - leftVal) / 2;
 
-        // Adjust weights for non-special edges
-        vector<GraphEdge> tempEdges = edges;
-        for (auto &edge : tempEdges)
+        // Adjust weights for non-special edges without copying
+        for (int i = 0; i < numEdges; ++i)
         {
-            if (edge.isSpecial == 0)
+            tempEdges[i] = edges[i];
+            if (tempEdges[i].isSpecial == 0)
             {
-                edge.weight += midVal;
+                tempEdges[i].weight += midVal;
             }
         }
 
-        // Sort edges by weight and then by isSpecial
-        sort(tempEdges.begin(), tempEdges.end(), [&](const GraphEdge &a, const GraphEdge &b) -> bool
-             {
-            if (a.weight != b.weight)
-                return a.weight < b.weight;
-            return a.isSpecial < b.isSpecial; });
+        // Sort the temporary edges using the standalone comparator
+        sort(tempEdges.begin(), tempEdges.end(), edgeComparator);
 
-        // Initialize Union-Find structure
         vector<int> parent(numVertices + 1);
         for (int i = 1; i <= numVertices; ++i)
         {
@@ -63,7 +67,6 @@ int main()
         }
 
         int usedEdges = 0, nonSpecialCount = 0;
-        long long totalCost = 0;
 
         for (const auto &edge : tempEdges)
         {
@@ -74,7 +77,6 @@ int main()
             {
                 parent[root1] = root2;
                 usedEdges++;
-                totalCost += edge.weight;
                 if (edge.isSpecial == 0)
                 {
                     nonSpecialCount++;
@@ -99,20 +101,16 @@ int main()
     if (feasible)
     {
         // Recompute with the bestVal to get the final cost
-        vector<GraphEdge> finalEdges = edges;
-        for (auto &edge : finalEdges)
+        for (int i = 0; i < numEdges; ++i)
         {
-            if (edge.isSpecial == 0)
+            tempEdges[i] = edges[i];
+            if (tempEdges[i].isSpecial == 0)
             {
-                edge.weight += bestVal;
+                tempEdges[i].weight += bestVal;
             }
         }
 
-        sort(finalEdges.begin(), finalEdges.end(), [&](const GraphEdge &a, const GraphEdge &b) -> bool
-             {
-            if (a.weight != b.weight)
-                return a.weight < b.weight;
-            return a.isSpecial < b.isSpecial; });
+        sort(tempEdges.begin(), tempEdges.end(), edgeComparator);
 
         // Initialize Union-Find structure
         vector<int> parent(numVertices + 1);
@@ -124,7 +122,7 @@ int main()
         int usedEdgesFinal = 0, nonSpecialCountFinal = 0;
         long long totalCostFinal = 0;
 
-        for (const auto &edge : finalEdges)
+        for (const auto &edge : tempEdges)
         {
             int root1 = findRoot(edge.start, parent);
             int root2 = findRoot(edge.end, parent);
@@ -144,7 +142,7 @@ int main()
         }
 
         long long result = totalCostFinal - static_cast<long long>(needNonSpecial) * bestVal;
-        cout << result << endl;
+        printf("%lld\n", result);
     }
 
     return 0;
